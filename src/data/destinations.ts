@@ -1,0 +1,398 @@
+import type { CurrencyCode, DestinationSlug } from "@/types";
+
+export interface CityGuideCard {
+  name: string;
+  country?: string;
+  currency: CurrencyCode;
+  note: string;
+}
+
+export interface EuropeanCountryGuide {
+  name: string;
+  currency: CurrencyCode;
+  cities: readonly string[];
+  studyFocus: string;
+  summary: string;
+}
+
+export interface DestinationGuide {
+  slug: DestinationSlug;
+  code: "AU" | "NZ" | "GB" | "US" | "EU";
+  name: string;
+  regionLabel: string;
+  currencyLabel: string;
+  imagePath: string;
+  imageAlt: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  overview: string;
+  studyHighlights: readonly {
+    title: string;
+    detail: string;
+  }[];
+  guidanceNotes: readonly string[];
+  cities: readonly CityGuideCard[];
+  europeCountries?: readonly EuropeanCountryGuide[];
+}
+
+/**
+ * Structured editorial destination guide content for Phase 3.
+ * Avoids fabricated statistics, tuition fees, or living-cost dollar amounts
+ * (verified living-cost baselines belong to Phase 4).
+ */
+export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
+  australia: {
+    slug: "australia",
+    code: "AU",
+    name: "Australia",
+    regionLabel: "Australia",
+    currencyLabel: "AUD (Australian Dollar)",
+    imagePath: "/images/Aus.jpeg",
+    imageAlt: "Australia study destination skyline",
+    heroTitle: "Study in Australia",
+    heroSubtitle:
+      "Globally recognized institutions, practical career-focused programs, and welcoming coastal student cities across Australia.",
+    overview:
+      "Australia remains one of the most popular destinations for students from Nepal seeking internationally respected degrees, multicultural campuses, and practical learning environments. Prospective students can compare major student hubs before narrowing down their preferred city and living budget.",
+    studyHighlights: [
+      {
+        title: "Diverse Academic Pathways",
+        detail:
+          "Offers vocational, undergraduate, postgraduate, and research-oriented programs across broad fields of study.",
+      },
+      {
+        title: "Multicultural Student Cities",
+        detail:
+          "Established international student communities and strong campus support services across major capitals.",
+      },
+      {
+        title: "City-Level Budget Planning",
+        detail:
+          "Living expenses vary noticeably between inner-city areas and outer suburbs — compare options carefully in Phase 4.",
+      },
+      {
+        title: "Connected Transport Networks",
+        detail:
+          "Reliable public rail, bus, and light-rail networks make student commuting straightforward in major cities.",
+      },
+    ],
+    guidanceNotes: [
+      "Compare living preferences between larger metros (Sydney, Melbourne) and mid-sized capitals (Brisbane, Perth).",
+      "Review accommodation location options — City Centre vs. Outside City Centre — before budgeting monthly costs.",
+      "Prepare academic transcripts, English proficiency records, and your preferred intake timeline before consultation.",
+      "Note: Living-cost estimates in AUD and NPR will be powered by the Phase 4 Cost Estimator.",
+    ],
+    cities: [
+      {
+        name: "Sydney",
+        currency: "AUD",
+        note: "Major economic and education hub with iconic harbour campuses and extensive public transit.",
+      },
+      {
+        name: "Melbourne",
+        currency: "AUD",
+        note: "Cultural and academic capital widely known for student life, arts, and research institutions.",
+      },
+      {
+        name: "Brisbane",
+        currency: "AUD",
+        note: "Warm subtropical climate with growing university campuses and accessible student neighbourhoods.",
+      },
+      {
+        name: "Perth",
+        currency: "AUD",
+        note: "Relaxed coastal city offering modern campuses and strong links to regional industries.",
+      },
+    ],
+  },
+
+  "new-zealand": {
+    slug: "new-zealand",
+    code: "NZ",
+    name: "New Zealand",
+    regionLabel: "New Zealand",
+    currencyLabel: "NZD (New Zealand Dollar)",
+    imagePath: "/images/NZ.jpeg",
+    imageAlt: "New Zealand study destination scenery",
+    heroTitle: "Study in New Zealand",
+    heroSubtitle:
+      "Supportive learning environments, globally respected qualifications, and balanced student living in New Zealand.",
+    overview:
+      "New Zealand appeals to students looking for smaller class sizes, strong academic support, and a calm, welcoming lifestyle. Whether you prefer a lively harbour city or a dedicated university town, comparing cities early helps match your goals with your living budget.",
+    studyHighlights: [
+      {
+        title: "Supportive Campus Culture",
+        detail:
+          "Known for approachable faculty, student well-being initiatives, and collaborative classroom environments.",
+      },
+      {
+        title: "Quality-Focused Institutions",
+        detail:
+          "Universities and institutes emphasize applied research, innovation, and internationally recognized standards.",
+      },
+      {
+        title: "Balanced Student Lifestyle",
+        detail:
+          "Accessible green spaces, coastal scenery, and compact city layouts support everyday student life.",
+      },
+      {
+        title: "Clear Regional Choices",
+        detail:
+          "Students can weigh larger urban opportunities in Auckland against quieter student hubs like Dunedin or Christchurch.",
+      },
+    ],
+    guidanceNotes: [
+      "Evaluate city size and climate preferences across both the North Island and South Island.",
+      "Consider public transit versus walking/cycling when planning monthly student transportation.",
+      "Keep all academic and language test documents organized before booking a consultation.",
+      "Note: Verified NZD and NPR monthly cost estimates will launch in the Phase 4 Cost Estimator.",
+    ],
+    cities: [
+      {
+        name: "Auckland",
+        currency: "NZD",
+        note: "New Zealand's largest metropolitan center with diverse communities and major campuses.",
+      },
+      {
+        name: "Wellington",
+        currency: "NZD",
+        note: "Compact, creative capital city with walkable streets and strong public sector ties.",
+      },
+      {
+        name: "Christchurch",
+        currency: "NZD",
+        note: "Growing South Island hub combining modern urban renewal with engineering and science programs.",
+      },
+      {
+        name: "Dunedin",
+        currency: "NZD",
+        note: "Classic university city with a high student population and close-knit campus atmosphere.",
+      },
+    ],
+  },
+
+  "united-kingdom": {
+    slug: "united-kingdom",
+    code: "GB",
+    name: "United Kingdom",
+    regionLabel: "United Kingdom",
+    currencyLabel: "GBP (British Pound)",
+    imagePath: "/images/UK.jpeg",
+    imageAlt: "United Kingdom study destination landmark",
+    heroTitle: "Study in the United Kingdom",
+    heroSubtitle:
+      "Historic universities, focused degree structures, and globally connected student cities across the UK.",
+    overview:
+      "The United Kingdom is home to centuries-old academic traditions alongside modern, industry-aligned programs. Focused course durations and strong international recognition make UK cities a compelling option for students planning both undergraduate and postgraduate studies.",
+    studyHighlights: [
+      {
+        title: "Focused Degree Structures",
+        detail:
+          "Many undergraduate and postgraduate pathways are structured efficiently to move students into careers sooner.",
+      },
+      {
+        title: "Global Academic Heritage",
+        detail:
+          "Internationally recognized institutions across England, Scotland, Wales, and Northern Ireland.",
+      },
+      {
+        title: "Distinct Regional Economies",
+        detail:
+          "Monthly living costs differ substantially between London and northern student cities such as Manchester or Birmingham.",
+      },
+      {
+        title: "Extensive Rail & City Transit",
+        detail:
+          "Well-connected bus, rail, and underground networks support everyday travel across major hubs.",
+      },
+    ],
+    guidanceNotes: [
+      "Compare living inside London versus regional cities like Manchester, Birmingham, or Edinburgh.",
+      "Clarify your preferred subject focus and degree level ahead of your consultation enquiry.",
+      "Check both City Centre and Outside City Centre accommodation assumptions when budgeting.",
+      "Note: Verified GBP and NPR living-cost breakdowns will be available in the Phase 4 Cost Estimator.",
+    ],
+    cities: [
+      {
+        name: "London",
+        currency: "GBP",
+        note: "Global financial and cultural capital featuring world-renowned universities and diverse districts.",
+      },
+      {
+        name: "Manchester",
+        currency: "GBP",
+        note: "Energetic northern student city popular for technology, media, business, and sports heritage.",
+      },
+      {
+        name: "Birmingham",
+        currency: "GBP",
+        note: "Central UK hub with major universities, strong rail links, and growing commercial sectors.",
+      },
+      {
+        name: "Edinburgh",
+        currency: "GBP",
+        note: "Historic Scottish capital known for academic prestige, research strength, and walkable charm.",
+      },
+    ],
+  },
+
+  "united-states": {
+    slug: "united-states",
+    code: "US",
+    name: "United States",
+    regionLabel: "United States",
+    currencyLabel: "USD (US Dollar)",
+    imagePath: "/images/US.jpeg",
+    imageAlt: "United States study destination cityscape",
+    heroTitle: "Study in the United States",
+    heroSubtitle:
+      "Research innovation, flexible degree systems, and dynamic campus environments across major American cities.",
+    overview:
+      "The United States offers one of the widest selections of higher education institutions in the world, from major research universities to specialized colleges. Academic flexibility allows students to explore interdisciplinary courses while preparing for global career paths.",
+    studyHighlights: [
+      {
+        title: "Flexible Academic Systems",
+        detail:
+          "Broad options to combine majors, minors, and electives tailored to evolving academic interests.",
+      },
+      {
+        title: "Leading Research Ecosystems",
+        detail:
+          "Access to modern laboratories, innovation hubs, and industry-linked project environments.",
+      },
+      {
+        title: "Diverse City Profiles",
+        detail:
+          "Compare dense East Coast metros with emerging tech and student hubs across the Midwest and South.",
+      },
+      {
+        title: "Campus Life & Networks",
+        detail:
+          "Active student organizations, libraries, and alumni communities supporting academic growth.",
+      },
+    ],
+    guidanceNotes: [
+      "Understand how housing, utilities, and transportation needs vary significantly by US city.",
+      "Review intake timelines early — major US intakes often require advance preparation.",
+      "Bring your academic history and program preferences to discuss suitable options with Study Quest.",
+      "Note: Verified USD and NPR living-cost estimates will be served via the Phase 4 Cost Estimator.",
+    ],
+    cities: [
+      {
+        name: "New York",
+        currency: "USD",
+        note: "Global center for finance, media, design, and international business with unmatched city energy.",
+      },
+      {
+        name: "Boston",
+        currency: "USD",
+        note: "Historic academic powerhouse surrounded by leading universities, research, and healthcare hubs.",
+      },
+      {
+        name: "Chicago",
+        currency: "USD",
+        note: "Major Midwest metropolis with strong architecture, business, and public transit connections.",
+      },
+      {
+        name: "Austin",
+        currency: "USD",
+        note: "Fast-growing technology and creative city known for its welcoming student atmosphere.",
+      },
+    ],
+  },
+
+  europe: {
+    slug: "europe",
+    code: "EU",
+    name: "Europe",
+    regionLabel: "European Region",
+    currencyLabel: "EUR (Country-level currency support)",
+    imagePath: "/images/EU.jpeg",
+    imageAlt: "European study destinations architecture",
+    heroTitle: "Study in Europe",
+    heroSubtitle:
+      "A regional study destination spanning Germany, France, Finland, and Ireland — with country-by-country city planning.",
+    overview:
+      "Europe is treated as a regional destination on Study Quest so students can compare multiple countries side by side before selecting a city. Our initial European lineup covers four distinct countries — Germany, France, Finland, and Ireland — each supporting its own currency configuration and city choices in the upcoming Cost Estimator.",
+    studyHighlights: [
+      {
+        title: "Four Initial Countries",
+        detail:
+          "Explore Germany, France, Finland, and Ireland with structured country-then-city planning.",
+      },
+      {
+        title: "Country-Level Currency Logic",
+        detail:
+          "Each European country stores its own currency code (EUR for the four initial countries) rather than assuming one universal rule.",
+      },
+      {
+        title: "English-Taught Options",
+        detail:
+          "Growing availability of international programs alongside opportunities to experience local European languages.",
+      },
+      {
+        title: "Interconnected Travel & Culture",
+        detail:
+          "Efficient rail networks and diverse cultural traditions make regional student life uniquely enriching.",
+      },
+    ],
+    guidanceNotes: [
+      "First select your preferred European country, then compare specific cities inside that country.",
+      "Review local language considerations, climate, and student housing structures for each country.",
+      "Bring your academic background to your consultation so our team can help narrow down the right country.",
+      "Note: Country → City EUR and NPR calculations will be powered by the Phase 4 Cost Estimator.",
+    ],
+    cities: [
+      { name: "Berlin", country: "Germany", currency: "EUR", note: "Vibrant creative and tech capital with international student appeal." },
+      { name: "Munich", country: "Germany", currency: "EUR", note: "Major engineering, research, and innovation center in southern Germany." },
+      { name: "Paris", country: "France", currency: "EUR", note: "World-renowned center for arts, business, fashion, and higher education." },
+      { name: "Lyon", country: "France", currency: "EUR", note: "Student-friendly city with rich culture and strong academic institutions." },
+      { name: "Helsinki", country: "Finland", currency: "EUR", note: "Modern Nordic capital known for design, sustainability, and education quality." },
+      { name: "Tampere", country: "Finland", currency: "EUR", note: "Popular student city focused on technology, engineering, and balanced living." },
+      { name: "Dublin", country: "Ireland", currency: "EUR", note: "English-speaking European hub with strong global technology and pharma presence." },
+      { name: "Cork", country: "Ireland", currency: "EUR", note: "Welcoming coastal university city offering a smaller-scale Irish student experience." },
+    ],
+    europeCountries: [
+      {
+        name: "Germany",
+        currency: "EUR",
+        cities: ["Berlin", "Munich"],
+        studyFocus: "Engineering, technology, sciences & applied research",
+        summary:
+          "Known for strong technical education, industrial connections, and vibrant multicultural student cities.",
+      },
+      {
+        name: "France",
+        currency: "EUR",
+        cities: ["Paris", "Lyon"],
+        studyFocus: "Business, arts, hospitality, fashion & engineering",
+        summary:
+          "Combines historic academic excellence with globally influential cultural and commercial centers.",
+      },
+      {
+        name: "Finland",
+        currency: "EUR",
+        cities: ["Helsinki", "Tampere"],
+        studyFocus: "Education innovation, IT, design & sustainability",
+        summary:
+          "Widely respected for student-centered teaching, modern infrastructure, and high quality of life.",
+      },
+      {
+        name: "Ireland",
+        currency: "EUR",
+        cities: ["Dublin", "Cork"],
+        studyFocus: "Software, finance, pharmaceuticals & humanities",
+        summary:
+          "An English-speaking European destination with strong links to international employers.",
+      },
+    ],
+  },
+};
+
+export const DESTINATION_GUIDE_LIST: readonly DestinationGuide[] = [
+  DESTINATION_GUIDES.australia,
+  DESTINATION_GUIDES["new-zealand"],
+  DESTINATION_GUIDES["united-kingdom"],
+  DESTINATION_GUIDES["united-states"],
+  DESTINATION_GUIDES.europe,
+] as const;

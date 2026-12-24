@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * Study Quest — Official Blue & White Brand Tokens (SRS v2.0, Section 2)
+ * Crimson red is reserved strictly for form validation errors and minimal notification dots.
+ */
+@theme {
+  --color-sq-navy: #0B1F3A;
+  --color-sq-royal: #145DA0;
+  --color-sq-cobalt: #1E73BE;
+  --color-sq-ice: #E8F1FA;
+  --color-sq-mist: #F4F8FC;
+  --color-sq-white: #FFFFFF;
+  --color-sq-crimson: #D61C1C;
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Subtle elevation shadows tinted with Deep Navy */
+  --shadow-sq-card: 0 1px 2px rgb(11 31 58 / 0.04), 0 8px 24px rgb(11 31 58 / 0.06);
+  --shadow-sq-card-hover: 0 4px 12px rgb(11 31 58 / 0.08), 0 18px 40px rgb(11 31 58 / 0.12);
+  --shadow-sq-nav: 0 1px 0 rgb(11 31 58 / 0.06), 0 8px 24px rgb(11 31 58 / 0.06);
+}
+
+:root {
+  color-scheme: light;
+  --sq-bg: #FFFFFF;
+  --sq-fg: #0B1F3A;
+  --sq-muted: #4A607A;
+  --sq-border: #D6E4F2;
+  --sq-brand: #145DA0;
+  --sq-interactive: #1E73BE;
+  --sq-surface-tint: #E8F1FA;
+  --sq-section-tint: #F4F8FC;
+  --sq-error: #D61C1C;
+}
+
+/* Lightweight CSS-only decorative background animations */
+@keyframes sq-gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes sq-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes sq-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.sq-animated-gradient {
+  background-size: 200% 200%;
+  animation: sq-gradient-drift 16s ease-in-out infinite;
+}
+
+.sq-float-slow {
+  animation: sq-float-slow 8s ease-in-out infinite;
+}
+
+.sq-float-delayed {
+  animation: sq-float-slow 10s ease-in-out 2s infinite;
+}
+
+.sq-pulse-soft {
+  animation: sq-pulse-soft 6s ease-in-out infinite;
+}
+
+@keyframes sq-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sq-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sq-marquee 34s linear infinite;
+}
+
+.sq-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--sq-bg);
+    color: var(--sq-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--sq-bg);
+    color: var(--sq-fg);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Clear, accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--sq-interactive);
+    outline-offset: 2px;
+  }
+
+  /* Respect reduced-motion preferences (SRS v2.0, Section 2) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .sq-animated-gradient,
+    .sq-float-slow,
+    .sq-float-delayed,
+    .sq-pulse-soft,
+    .sq-marquee-track {
+      animation: none !important;
+    }
+  }
+}
