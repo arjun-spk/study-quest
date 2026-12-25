@@ -22,6 +22,7 @@ import { DestinationExplorer } from "@/components/home/DestinationExplorer";
 import { EstimatorPreview } from "@/components/home/EstimatorPreview";
 import { HeroGlobeVisual } from "@/components/home/HeroGlobeVisual";
 import { StudyJourneyTimeline } from "@/components/home/StudyJourneyTimeline";
+import { WhyChooseStudyQuest } from "@/components/home/WhyChooseStudyQuest";
 import { GalleryArtwork } from "@/components/ui/GalleryArtwork";
 import { CONSULTANCY_SERVICES } from "@/data/homepage";
 import { GALLERY_ITEMS } from "@/data/gallery";
@@ -71,7 +72,7 @@ export default function HomePage() {
       {/* Clean White Sticky Navbar with Official Study Quest Logo */}
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* SECTION 1 — High-Contrast Deep Navy Cinematic Hero */}
         <AnimatedBackground
           variant="navy"
@@ -97,19 +98,25 @@ export default function HomePage() {
               {/* Hero Editorial Headline Column */}
               <div className="lg:col-span-7">
                 <RevealOnScroll variant="down">
-                  <div className="inline-flex items-center gap-2.5 rounded-full border border-sq-white/20 bg-sq-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-sq-ice backdrop-blur-xs">
-                    <span
-                      className="h-2 w-2 rounded-full bg-sq-crimson ring-2 ring-sq-white/40"
-                      aria-hidden="true"
-                    />
-                    Study Quest · Chitwan, Nepal
+                  <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-sq-white/15 bg-sq-white/8 px-4 py-2 backdrop-blur-md">
+                    <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-sq-white">
+                      <span
+                        className="sq-pulse-soft h-2 w-2 rounded-full bg-[#8CC3F5] ring-2 ring-[#8CC3F5]/30"
+                        aria-hidden="true"
+                      />
+                      Guiding Students From Nepal to the World
+                    </span>
+                    <span className="hidden h-3 w-px bg-sq-white/25 sm:inline-block" aria-hidden="true" />
+                    <span className="hidden text-[11px] font-medium text-sq-ice/75 sm:inline-block">
+                      Study Quest · Chitwan
+                    </span>
                   </div>
                 </RevealOnScroll>
 
                 <RevealOnScroll variant="up" delay={0.08}>
-                  <h1 className="mt-6 text-4xl font-bold tracking-tight text-sq-white sm:text-5xl lg:text-[62px] lg:leading-[1.04]">
+                  <h1 className="mt-7 text-4xl font-extrabold tracking-tight text-sq-white sm:text-5xl lg:text-[64px] lg:leading-[1.05]">
                     Your Journey to{" "}
-                    <span className="bg-gradient-to-r from-sq-white via-sq-ice to-[#8CC3F5] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-sq-white via-[#D8EBFF] to-[#7CC0FA] bg-clip-text text-transparent">
                       Global Education
                     </span>{" "}
                     Starts Here
@@ -117,7 +124,7 @@ export default function HomePage() {
                 </RevealOnScroll>
 
                 <RevealOnScroll variant="up" delay={0.16}>
-                  <p className="mt-6 max-w-xl text-base leading-relaxed text-sq-ice/85 sm:text-lg">
+                  <p className="mt-6 max-w-xl text-base leading-relaxed text-sq-ice/85 sm:text-lg sm:leading-relaxed">
                     Explore international study destinations across Australia,
                     New Zealand, the United Kingdom, the United States, and
                     Europe — with clear guidance and living-cost planning in
@@ -126,46 +133,64 @@ export default function HomePage() {
                 </RevealOnScroll>
 
                 <RevealOnScroll variant="up" delay={0.24}>
-                  <div className="mt-9 flex flex-wrap items-center gap-3.5">
+                  <div className="mt-9 flex flex-wrap items-center gap-4">
                     <Link
                       href="/destinations"
-                      className="group inline-flex items-center gap-2 rounded-xl bg-sq-white px-6 py-3.5 text-sm font-semibold text-sq-navy shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-sq-ice"
+                      className="group inline-flex items-center gap-2.5 rounded-xl bg-sq-white px-7 py-3.5 text-sm font-bold text-sq-navy shadow-[0_10px_30px_rgba(255,255,255,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-sq-ice hover:shadow-[0_14px_34px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.98]"
                     >
                       Explore Destinations
-                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/book-appointment"
-                      className="inline-flex items-center gap-2 rounded-xl border border-sq-white/25 bg-sq-white/10 px-6 py-3.5 text-sm font-semibold text-sq-white backdrop-blur-xs transition-all duration-200 hover:border-sq-white/50 hover:bg-sq-white/18"
+                      className="group inline-flex items-center gap-2.5 rounded-xl border border-sq-white/25 bg-sq-white/10 px-7 py-3.5 text-sm font-semibold text-sq-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sq-white/50 hover:bg-sq-white/18 active:translate-y-0 active:scale-[0.98]"
                     >
                       Book a Consultation
+                      <ArrowUpRight className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
                     </Link>
                   </div>
                 </RevealOnScroll>
 
-                {/* Crisp Office Contact & Trust Line */}
+                {/* Refined Office Location & Contact Strip */}
                 <RevealOnScroll variant="fade" delay={0.32}>
-                  <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-sq-white/15 pt-6 text-xs text-sq-ice/80 sm:text-sm">
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-[#8CC3F5]" />
-                      {SITE_CONFIG.contact.address}
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <Phone className="h-4 w-4 text-[#8CC3F5]" />
-                      <a
-                        href="tel:056590772"
-                        className="font-mono hover:text-sq-white"
-                      >
-                        056-590772
-                      </a>
-                      <span className="text-sq-white/35">·</span>
-                      <a
-                        href="tel:985501453"
-                        className="font-mono hover:text-sq-white"
-                      >
-                        985501453
-                      </a>
-                    </span>
+                  <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-sq-white/15 pt-6 text-xs text-sq-ice/85 sm:text-sm">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 rounded-lg py-1 transition-colors hover:text-sq-white"
+                    >
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sq-white/10 text-[#8CC3F5]">
+                        <MapPin className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="font-medium">{SITE_CONFIG.contact.address}</span>
+                    </Link>
+                    <span className="hidden h-4 w-px bg-sq-white/20 sm:inline-block" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-2">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sq-white/10 text-[#8CC3F5]">
+                        <Phone className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="flex flex-wrap items-center gap-2 font-mono font-medium">
+                        <a
+                          href="tel:056590772"
+                          className="transition-colors hover:text-sq-white"
+                        >
+                          056-590772
+                        </a>
+                        <span className="text-sq-white/35">·</span>
+                        <a
+                          href="tel:9855013794"
+                          className="transition-colors hover:text-sq-white"
+                        >
+                          9855013794
+                        </a>
+                        <span className="text-sq-white/35">·</span>
+                        <a
+                          href="tel:9855014531"
+                          className="transition-colors hover:text-sq-white"
+                        >
+                          9855014531
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </RevealOnScroll>
               </div>
@@ -258,8 +283,8 @@ export default function HomePage() {
                           <span className="mt-0.5 hidden font-mono text-xs font-bold text-sq-royal/55 sm:block">
                             0{idx + 1}
                           </span>
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sq-white text-sq-royal shadow-xs ring-1 ring-sq-ice transition-colors duration-200 group-hover:bg-sq-royal group-hover:text-sq-white">
-                            <Icon className="h-5 w-5" />
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white group-hover:shadow-md">
+                            <Icon className="h-5 w-5" strokeWidth={1.9} />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center justify-between gap-3">
@@ -290,6 +315,9 @@ export default function HomePage() {
             </RevealOnScroll>
           </div>
         </section>
+
+        {/* SECTION 4B — Why Choose Study Quest (Interactive 3D Globe + Pillars) */}
+        <WhyChooseStudyQuest />
 
         {/* SECTION 5 — Editorial Study Journey Timeline */}
         <section className="border-y border-sq-ice bg-sq-mist py-20 sm:py-26">
@@ -451,12 +479,19 @@ export default function HomePage() {
                     >
                       056-590772
                     </a>{" "}
-                    /{" "}
+                    ·{" "}
                     <a
-                      href="tel:985501453"
+                      href="tel:9855013794"
                       className="font-mono font-semibold text-sq-white hover:underline"
                     >
-                      985501453
+                      9855013794
+                    </a>{" "}
+                    ·{" "}
+                    <a
+                      href="tel:9855014531"
+                      className="font-mono font-semibold text-sq-white hover:underline"
+                    >
+                      9855014531
                     </a>
                   </p>
                 </div>

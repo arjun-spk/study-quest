@@ -14,6 +14,24 @@ const QUICK_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
+function FacebookIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
 function TikTokIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg
@@ -77,6 +95,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-sq-white/15 bg-sq-white/5 px-3 py-1.5 text-xs font-medium text-sq-white/90 transition-colors hover:border-sq-cobalt hover:bg-sq-cobalt/25 hover:text-sq-white"
               >
+                <FacebookIcon />
                 Facebook
                 <ArrowUpRight className="h-3 w-3" />
               </a>
@@ -86,6 +105,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-sq-white/15 bg-sq-white/5 px-3 py-1.5 text-xs font-medium text-sq-white/90 transition-colors hover:border-sq-cobalt hover:bg-sq-cobalt/25 hover:text-sq-white"
               >
+                <InstagramIcon />
                 Instagram
                 <ArrowUpRight className="h-3 w-3" />
               </a>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
@@ -53,6 +53,7 @@ export function AppointmentForm() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<SubmitStatus>({ state: "idle" });
+  const isSubmittingRef = useRef(false);
 
   function updateField<K extends keyof FormValues>(key: K, value: string) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -70,6 +71,7 @@ export function AppointmentForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmittingRef.current) return;
 
     const parsed = appointmentEnquirySchema.safeParse(values);
     if (!parsed.success) {
@@ -88,6 +90,7 @@ export function AppointmentForm() {
       return;
     }
 
+    isSubmittingRef.current = true;
     setErrors({});
     setStatus({ state: "submitting" });
 
@@ -128,8 +131,10 @@ export function AppointmentForm() {
       setStatus({
         state: "error",
         message:
-          "Network error while sending your enquiry. Please check your connection and try again, or call 056-590772 / 985501453.",
+          "Network error while sending your enquiry. Please check your connection and try again, or call 056-590772, 9855013794, or 9855014531.",
       });
+    } finally {
+      isSubmittingRef.current = false;
     }
   }
 

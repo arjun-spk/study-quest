@@ -64,38 +64,70 @@ export function AnimatedBackground({
       <div className={`relative overflow-hidden bg-sq-navy ${className}`}>
         <div
           aria-hidden="true"
-          className="sq-animated-gradient pointer-events-none absolute inset-0 opacity-90"
+          className="sq-animated-gradient pointer-events-none absolute inset-0 opacity-95"
           style={{
             backgroundImage:
-              "linear-gradient(120deg, #0B1F3A 0%, #10325E 48%, #145DA0 100%)",
+              "linear-gradient(125deg, #0B1F3A 0%, #103566 38%, #145DA0 74%, #1E73BE 100%)",
           }}
         />
-        {/* Subtle arc line geometry */}
+        {/* Subtle world-map dot grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-22"
+          style={{
+            backgroundImage:
+              "radial-gradient(#E8F1FA 0.95px, transparent 0.95px)",
+            backgroundSize: "28px 28px",
+            maskImage:
+              "radial-gradient(ellipse at 68% 45%, black 18%, transparent 74%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at 68% 45%, black 18%, transparent 74%)",
+          }}
+        />
+        {/* Flowing global connection arcs & glowing nodes */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1200 400"
+          viewBox="0 0 1200 500"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-15"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
         >
           <path
-            d="M-50 340 C 260 120, 620 420, 1250 110"
+            d="M-40 380 C 260 120, 620 420, 1250 100"
             stroke="#E8F1FA"
-            strokeWidth="1.2"
-            strokeDasharray="6 8"
+            strokeWidth="1.4"
+            strokeDasharray="8 10"
+            className="sq-dash-flow"
           />
           <path
-            d="M-80 260 C 310 40, 740 320, 1280 50"
-            stroke="#1E73BE"
-            strokeWidth="1"
+            d="M-80 280 C 310 40, 740 340, 1280 50"
+            stroke="#8CC3F5"
+            strokeWidth="1.15"
+            strokeDasharray="6 10"
+            className="sq-dash-flow"
           />
-          <circle cx="240" cy="180" r="3" fill="#E8F1FA" />
-          <circle cx="640" cy="245" r="3.5" fill="#E8F1FA" />
-          <circle cx="960" cy="155" r="3" fill="#E8F1FA" />
+          <path
+            d="M120 440 C 420 220, 820 140, 1140 280"
+            stroke="#FFFFFF"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+            className="sq-dash-flow"
+          />
+          <circle cx="240" cy="195" r="3.5" fill="#E8F1FA" />
+          <circle cx="240" cy="195" r="10" stroke="#8CC3F5" strokeOpacity="0.45" className="sq-pulse-soft" />
+          <circle cx="640" cy="255" r="4" fill="#FFFFFF" />
+          <circle cx="640" cy="255" r="11" stroke="#E8F1FA" strokeOpacity="0.4" className="sq-pulse-soft" />
+          <circle cx="960" cy="165" r="3.5" fill="#E8F1FA" />
+          <circle cx="960" cy="165" r="10" stroke="#8CC3F5" strokeOpacity="0.45" className="sq-pulse-soft" />
         </svg>
         <div
           aria-hidden="true"
-          className="sq-pulse-soft pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-sq-cobalt/20 blur-3xl"
+          className="sq-orb-drift pointer-events-none absolute -right-16 -top-16 h-96 w-96 rounded-full bg-[#3A95E8]/28 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="sq-float-slow pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-sq-cobalt/25 blur-3xl"
         />
         {children}
       </div>

@@ -14,7 +14,7 @@ interface MotionProviderProps {
 /**
  * Global Motion & Smooth Scroll Provider for Study Quest.
  * - Enforces `<MotionConfig reducedMotion="user">` across all Framer Motion components.
- * - Initializes Lenis smooth scrolling only when `prefers-reduced-motion` is false.
+ * - Uses silky Lenis lerp interpolation for natural, responsive scroll deceleration.
  * - Cleans up animation frame loop and Lenis instance reliably on unmount.
  */
 export function MotionProvider({
@@ -27,10 +27,10 @@ export function MotionProvider({
     if (!smoothScroll || prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.15,
     });
 
     let rafId = 0;

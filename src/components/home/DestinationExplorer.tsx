@@ -66,10 +66,10 @@ export function DestinationExplorer() {
                     />
                   </div>
 
-                  {/* Rich editorial gradient scrim for crisp contrast */}
+                  {/* Soft editorial gradient scrim keeping photos bright and legible */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061224]/95 via-[#0B1F3A]/45 to-[#0B1F3A]/10 transition-opacity duration-300 group-hover:from-[#061224]"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/92 via-[#0B1F3A]/28 to-transparent transition-opacity duration-300 group-hover:from-[#0B1F3A]"
                   />
 
                   {/* Top Meta Badges */}

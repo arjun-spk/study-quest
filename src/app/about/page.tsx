@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  Calculator,
   Compass,
   Globe2,
   MapPin,
   ShieldCheck,
+  Sparkles,
   Target,
   Users,
 } from "lucide-react";
 import { Footer, Navbar } from "@/components/layout";
 import {
   AnimatedBackground,
+  AnimatedCard,
+  AnimatedCounter,
   RevealOnScroll,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion";
+import { InteractiveGlobeCanvas } from "@/components/home/InteractiveGlobeCanvas";
 import { PageHero } from "@/components/shared/PageHero";
 import { SITE_CONFIG } from "@/lib/brand";
 
@@ -52,12 +57,18 @@ const CORE_VALUES = [
   },
 ] as const;
 
+const PLATFORM_METRICS = [
+  { value: 5, label: "Global Destinations", note: "AU · NZ · UK · USA · Europe" },
+  { value: 24, label: "Estimator Cities", note: "Including 4 European countries" },
+  { value: 6, label: "Expense Categories", note: "Local currency & NPR" },
+] as const;
+
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col bg-sq-white text-sq-navy">
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <PageHero
           eyebrow="About Study Quest"
           title="Guiding Nepalese Students Toward Informed Global Choices"
@@ -65,13 +76,14 @@ export default function AboutPage() {
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
         />
 
-        {/* Mission & Overview */}
-        <section className="py-16 sm:py-22">
+        {/* Mission & Interactive 3D Earth Showcase */}
+        <section className="py-18 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
                 <RevealOnScroll variant="up">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sq-royal">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sq-royal">
+                    <Compass className="h-3.5 w-3.5" />
                     Organizational Overview
                   </p>
                   <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-sq-navy sm:text-4xl">
@@ -94,75 +106,87 @@ export default function AboutPage() {
                     United Kingdom, the United States, and Europe (Germany,
                     France, Finland, and Ireland).
                   </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
+
+                  {/* Animated Counters */}
+                  <div className="mt-8 grid grid-cols-3 gap-4 border-y border-sq-ice py-5">
+                    {PLATFORM_METRICS.map((m) => (
+                      <div key={m.label}>
+                        <p className="font-mono text-2xl font-bold text-sq-royal sm:text-3xl">
+                          <AnimatedCounter value={m.value} />
+                        </p>
+                        <p className="mt-0.5 text-xs font-bold text-sq-navy">
+                          {m.label}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-sq-navy/55">
+                          {m.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
                     <Link
                       href="/destinations"
-                      className="group inline-flex items-center gap-2 rounded-xl bg-sq-royal px-5 py-3 text-sm font-semibold text-sq-white transition-colors hover:bg-sq-cobalt"
+                      className="group inline-flex items-center gap-2 rounded-xl bg-sq-royal px-5 py-3 text-sm font-semibold text-sq-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sq-cobalt"
                     >
                       Explore Destinations
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                     <Link
-                      href="/contact"
+                      href="/cost-estimator"
                       className="inline-flex items-center gap-2 rounded-xl border border-sq-ice bg-sq-mist px-5 py-3 text-sm font-semibold text-sq-navy transition-colors hover:bg-sq-ice"
                     >
-                      <MapPin className="h-4 w-4 text-sq-royal" />
-                      Visit Our Office
+                      <Calculator className="h-4 w-4 text-sq-royal" />
+                      Living Cost Estimator
                     </Link>
                   </div>
                 </RevealOnScroll>
               </div>
 
+              {/* Right 3D Interactive Earth & Mission Card */}
               <div className="lg:col-span-6">
                 <RevealOnScroll variant="scale">
-                  <div className="rounded-[2rem] border border-sq-ice bg-sq-mist p-7 sm:p-10">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sq-navy text-sq-white">
-                        <Compass className="h-6 w-6" />
+                  <AnimatedCard
+                    maxTilt={3.5}
+                    className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-7 text-sq-white shadow-2xl sm:p-9"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sq-cobalt/25 blur-3xl"
+                    />
+                    <div className="relative flex flex-col items-center text-center">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-sq-white/20 bg-sq-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-sq-ice">
+                        <Sparkles className="h-3 w-3 text-[#8CC3F5]" />
+                        Interactive 3D Earth · Drag Any Direction
                       </span>
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-sq-royal">
+
+                      <div className="mt-2 w-full flex justify-center">
+                        <InteractiveGlobeCanvas className="h-72 max-w-[300px]" />
+                      </div>
+
+                      <div className="mt-2 w-full rounded-2xl border border-sq-white/15 bg-sq-white/8 p-5 text-left backdrop-blur-xs">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8CC3F5]">
                           Our Mission
                         </p>
-                        <h3 className="text-xl font-bold text-sq-navy">
+                        <h3 className="mt-1 text-lg font-bold text-sq-white">
                           Clarity Before Commitment
                         </h3>
-                      </div>
-                    </div>
-                    <p className="mt-5 text-sm leading-relaxed text-sq-navy/75 sm:text-base">
-                      To empower prospective international students and their
-                      families with centralized, honest destination guidance and
-                      transparent living-cost awareness — making the journey from
-                      first research to consultation calm, organized, and
-                      trustworthy.
-                    </p>
-                    <div className="mt-6 grid grid-cols-2 gap-4 border-t border-sq-royal/12 pt-6">
-                      <div>
-                        <p className="font-mono text-2xl font-bold text-sq-royal">
-                          5
-                        </p>
-                        <p className="mt-0.5 text-xs font-medium text-sq-navy/65">
-                          Primary Destinations
-                        </p>
-                      </div>
-                      <div>
-                        <p className="font-mono text-2xl font-bold text-sq-royal">
-                          AU · NZ · UK · US · EU
-                        </p>
-                        <p className="mt-0.5 text-xs font-medium text-sq-navy/65">
-                          Regional &amp; Country Coverage
+                        <p className="mt-1.5 text-sm leading-relaxed text-sq-ice/80">
+                          To empower prospective international students and
+                          their families with centralized, honest destination
+                          guidance and transparent living-cost awareness.
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </AnimatedCard>
                 </RevealOnScroll>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Core Values */}
-        <section className="border-y border-sq-ice bg-sq-mist py-16 sm:py-22">
+        {/* Core Values with 3D Tilt Cards */}
+        <section className="border-y border-sq-ice bg-sq-mist py-18 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <RevealOnScroll variant="up">
               <div className="max-w-2xl">
@@ -180,17 +204,20 @@ export default function AboutPage() {
                 const Icon = val.icon;
                 return (
                   <StaggerItem key={val.title}>
-                    <article className="h-full rounded-2xl border border-sq-ice bg-sq-white p-6 shadow-sq-card">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sq-ice text-sq-royal">
-                        <Icon className="h-5 w-5" />
+                    <AnimatedCard
+                      maxTilt={5}
+                      className="group h-full rounded-2xl border border-sq-ice bg-sq-white p-6 shadow-sq-card transition-shadow hover:shadow-sq-card-hover"
+                    >
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white">
+                        <Icon className="h-5 w-5" strokeWidth={1.9} />
                       </div>
-                      <h3 className="mt-4 text-lg font-bold text-sq-navy">
+                      <h3 className="mt-5 text-lg font-bold text-sq-navy">
                         {val.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-sq-navy/70">
                         {val.description}
                       </p>
-                    </article>
+                    </AnimatedCard>
                   </StaggerItem>
                 );
               })}
@@ -203,7 +230,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <AnimatedBackground
               variant="navy"
-              className="rounded-3xl px-6 py-12 text-center text-sq-white sm:px-12 sm:py-14"
+              className="rounded-3xl px-6 py-12 text-center text-sq-white sm:px-12 sm:py-16"
             >
               <div className="relative mx-auto max-w-2xl">
                 <h2 className="text-2xl font-bold sm:text-3xl">
@@ -213,19 +240,20 @@ export default function AboutPage() {
                   Visit us at {SITE_CONFIG.contact.address} or submit a
                   consultation enquiry online.
                 </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <div className="mt-7 flex flex-wrap justify-center gap-3">
                   <Link
                     href="/book-appointment"
-                    className="inline-flex items-center gap-2 rounded-xl bg-sq-white px-6 py-3 text-sm font-semibold text-sq-navy hover:bg-sq-ice"
+                    className="inline-flex items-center gap-2 rounded-xl bg-sq-white px-6 py-3 text-sm font-semibold text-sq-navy shadow-md transition-all hover:-translate-y-0.5 hover:bg-sq-ice"
                   >
                     Book a Consultation
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
-                    href="/gallery"
-                    className="inline-flex items-center gap-2 rounded-xl border border-sq-white/25 bg-sq-white/10 px-6 py-3 text-sm font-semibold text-sq-white hover:bg-sq-white/20"
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-xl border border-sq-white/25 bg-sq-white/10 px-6 py-3 text-sm font-semibold text-sq-white transition-colors hover:bg-sq-white/20"
                   >
-                    View Gallery
+                    <MapPin className="h-4 w-4" />
+                    Contact Office
                   </Link>
                 </div>
               </div>

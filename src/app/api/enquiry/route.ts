@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Too many enquiry requests from this device. Please wait a few minutes and try again, or call us directly at 056-590772 / 985501453.",
+          "Too many enquiry requests from this device. Please wait a few minutes and try again, or call us directly at 056-590772, 9855013794, or 9855014531.",
       },
       { status: 429 }
     );
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "We could not deliver your enquiry because the server email service is unavailable or not configured. Please try again later or contact Study Quest directly at 056-590772 / 985501453 or info@studyquest.com.np.",
+          "We could not deliver your enquiry because the server email service is unavailable or not configured. Please try again later or contact Study Quest directly at 056-590772, 9855013794, or 9855014531, or email info@studyquest.com.np.",
       },
       { status: 500 }
     );

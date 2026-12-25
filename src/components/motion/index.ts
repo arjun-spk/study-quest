@@ -8,3 +8,4 @@ export { ParallaxImage } from "./ParallaxImage";
 export { ScrollProgressBar } from "./ScrollProgressBar";
 export { BrandIntroLoader } from "./BrandIntroLoader";
 export { AnimatedBackground } from "./AnimatedBackground";
+export { CustomCursor } from "./CustomCursor";

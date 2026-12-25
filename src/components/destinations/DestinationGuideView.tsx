@@ -124,6 +124,27 @@ export function DestinationGuideView({ guide }: DestinationGuideViewProps) {
           </div>
         </section>
 
+        {/* Quick Study Facts Strip */}
+        <section className="border-b border-sq-ice bg-sq-mist py-6">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {guide.quickFacts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-2xl border border-sq-ice bg-sq-white px-5 py-4 shadow-xs"
+                >
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-sq-royal">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-sq-navy">
+                    {fact.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Overview & Study Highlights */}
         <section className="py-16 sm:py-22">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -192,7 +213,7 @@ export function DestinationGuideView({ guide }: DestinationGuideViewProps) {
                     Four Initial European Countries
                   </h2>
                   <p className="mt-3 text-base text-sq-navy/75">
-                    In the Student Living Cost Estimator (Phase 4), selecting
+                    In the Student Living Cost Estimator, selecting
                     Europe prompts country selection first, followed by cities
                     inside that country using the country&apos;s own currency.
                   </p>
@@ -257,7 +278,7 @@ export function DestinationGuideView({ guide }: DestinationGuideViewProps) {
                   href="/cost-estimator"
                   className="group inline-flex items-center gap-1.5 text-sm font-semibold text-sq-royal hover:text-sq-cobalt"
                 >
-                  Open Cost Estimator Roadmap
+                  Open Cost Estimator
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>

@@ -113,7 +113,7 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleCity: "Sydney · Melbourne · Brisbane · Perth",
     currency: "AUD",
     shares: { accommodation: 50, food: 20, transport: 10, utilitiesAndMobile: 10, personal: 10 },
-    sampleMonthlyLabel: "AUD (Illustrative — Phase 4)",
+    sampleMonthlyLabel: "AUD · Monthly & Annual",
     sampleNprLabel: "Live FX + Cached Fallback to NPR",
   },
   {
@@ -123,7 +123,7 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleCity: "Auckland · Wellington · Christchurch · Dunedin",
     currency: "NZD",
     shares: { accommodation: 47, food: 22, transport: 11, utilitiesAndMobile: 10, personal: 10 },
-    sampleMonthlyLabel: "NZD (Illustrative — Phase 4)",
+    sampleMonthlyLabel: "NZD · Monthly & Annual",
     sampleNprLabel: "Live FX + Cached Fallback to NPR",
   },
   {
@@ -133,7 +133,7 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleCity: "London · Manchester · Birmingham · Edinburgh",
     currency: "GBP",
     shares: { accommodation: 48, food: 21, transport: 12, utilitiesAndMobile: 9, personal: 10 },
-    sampleMonthlyLabel: "GBP (Illustrative — Phase 4)",
+    sampleMonthlyLabel: "GBP · Monthly & Annual",
     sampleNprLabel: "Live FX + Cached Fallback to NPR",
   },
   {
@@ -143,7 +143,7 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleCity: "New York · Boston · Chicago · Austin",
     currency: "USD",
     shares: { accommodation: 52, food: 19, transport: 9, utilitiesAndMobile: 10, personal: 10 },
-    sampleMonthlyLabel: "USD (Illustrative — Phase 4)",
+    sampleMonthlyLabel: "USD · Monthly & Annual",
     sampleNprLabel: "Live FX + Cached Fallback to NPR",
   },
   {
@@ -153,7 +153,7 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleCity: "Germany · France · Finland · Ireland",
     currency: "EUR",
     shares: { accommodation: 46, food: 22, transport: 11, utilitiesAndMobile: 11, personal: 10 },
-    sampleMonthlyLabel: "EUR per selected country (Phase 4)",
+    sampleMonthlyLabel: "EUR per selected country",
     sampleNprLabel: "Country → City selector + NPR",
   },
 ] as const;

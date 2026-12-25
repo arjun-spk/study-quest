@@ -28,6 +28,7 @@ export function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileDestOpen, setMobileDestOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,29 +77,51 @@ export function Navbar() {
   }
 
   return (
-    <header
+    <motion.header
+      initial={false}
+      animate={{
+        y: 0,
+      }}
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-sq-ice bg-sq-white/95 shadow-sq-nav backdrop-blur-md"
-          : "border-b border-sq-ice/70 bg-sq-white"
+          ? "border-b border-sq-ice/90 bg-sq-white/90 shadow-[0_8px_30px_rgba(11,31,58,0.08)] backdrop-blur-xl"
+          : "border-b border-sq-ice/60 bg-sq-white"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          aria-label="Study Quest Home"
-          className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sq-cobalt"
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-sq-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-sq-white"
+      >
+        Skip to main content
+      </a>
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+          scrolled ? "h-16" : "h-18"
+        }`}
+      >
+        <motion.div
+          animate={{ scale: scrolled ? 0.94 : 1 }}
+          transition={{ duration: 0.25, ease: MOTION_EASE.outExpo }}
+          className="origin-left"
         >
-          <BrandLogo variant="light" />
-        </Link>
+          <Link
+            href="/"
+            aria-label="Study Quest Home"
+            className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sq-cobalt"
+          >
+            <BrandLogo variant="light" />
+          </Link>
+        </motion.div>
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
+          onMouseLeave={() => setHoveredHref(null)}
           className="hidden items-center gap-1 lg:flex"
         >
           {PRIMARY_NAV_LINKS.map((item) => {
             const active = isRouteActive(item.href);
+            const isHovered = hoveredHref === item.href;
 
             if ("hasDropdown" in item && item.hasDropdown) {
               return (
@@ -106,7 +129,10 @@ export function Navbar() {
                   key={item.href}
                   ref={dropdownRef}
                   className="relative"
-                  onMouseEnter={() => setDropdownOpen(true)}
+                  onMouseEnter={() => {
+                    setDropdownOpen(true);
+                    setHoveredHref(item.href);
+                  }}
                   onMouseLeave={() => setDropdownOpen(false)}
                 >
                   <button
@@ -114,12 +140,19 @@ export function Navbar() {
                     aria-expanded={dropdownOpen}
                     aria-haspopup="menu"
                     onClick={() => setDropdownOpen((open) => !open)}
-                    className={`relative inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`relative inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                       active
                         ? "text-sq-royal"
-                        : "text-sq-navy/80 hover:bg-sq-mist hover:text-sq-royal"
+                        : "text-sq-navy/80 hover:text-sq-royal"
                     }`}
                   >
+                    {isHovered && (
+                      <motion.span
+                        layoutId="sq-nav-hover-bg"
+                        transition={{ duration: 0.2, ease: MOTION_EASE.outExpo }}
+                        className="absolute inset-0 -z-10 rounded-xl bg-sq-mist"
+                      />
+                    )}
                     {item.label}
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${
@@ -129,7 +162,7 @@ export function Navbar() {
                     {active && (
                       <motion.span
                         layoutId="sq-nav-active-pill"
-                        className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-sq-royal"
+                        className="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 rounded-full bg-sq-royal"
                         transition={{ duration: 0.25, ease: MOTION_EASE.outExpo }}
                       />
                     )}
@@ -199,17 +232,25 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                onMouseEnter={() => setHoveredHref(item.href)}
+                className={`relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "text-sq-royal"
-                    : "text-sq-navy/80 hover:bg-sq-mist hover:text-sq-royal"
+                    : "text-sq-navy/80 hover:text-sq-royal"
                 }`}
               >
+                {isHovered && (
+                  <motion.span
+                    layoutId="sq-nav-hover-bg"
+                    transition={{ duration: 0.2, ease: MOTION_EASE.outExpo }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-sq-mist"
+                  />
+                )}
                 {item.label}
                 {active && (
                   <motion.span
                     layoutId="sq-nav-active-pill"
-                    className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-sq-royal"
+                    className="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 rounded-full bg-sq-royal"
                     transition={{ duration: 0.25, ease: MOTION_EASE.outExpo }}
                   />
                 )}
@@ -219,15 +260,19 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Primary CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <motion.div
+          whileHover={{ y: -1 }}
+          whileTap={{ scale: 0.98 }}
+          className="hidden items-center gap-3 lg:flex"
+        >
           <Link
             href="/book-appointment"
-            className="group inline-flex items-center gap-2 rounded-lg bg-sq-royal px-4 py-2.5 text-sm font-semibold text-sq-white shadow-sm transition-all duration-200 hover:bg-sq-cobalt hover:shadow-md"
+            className="group inline-flex items-center gap-2 rounded-xl bg-sq-royal px-4.5 py-2.5 text-sm font-semibold text-sq-white shadow-sm transition-all duration-200 hover:bg-sq-cobalt hover:shadow-md"
           >
             Book a Consultation
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </motion.div>
 
         {/* Mobile Menu Trigger */}
         <button
@@ -358,6 +403,6 @@ export function Navbar() {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

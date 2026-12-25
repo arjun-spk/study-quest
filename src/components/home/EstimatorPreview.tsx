@@ -106,8 +106,8 @@ export function EstimatorPreview() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-sq-navy/75">
               Switch destination, accommodation zone, and transport style to
-              preview how monthly expense proportions shift before the full
-              Phase 4 estimator launches.
+              preview how monthly expense proportions shift, then open the full
+              Student Living Cost Estimator for city-by-city NPR calculations.
             </p>
 
             {/* 1. Destination Selector */}
@@ -216,10 +216,10 @@ export function EstimatorPreview() {
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-sq-royal" />
               <span>
                 <strong className="font-semibold text-sq-navy">
-                  Illustrative Preview Only:
+                  Quick Preview:
                 </strong>{" "}
-                No fabricated currency amounts shown. Verified city figures and
-                live FX conversion launch in Phase 4.
+                Open the interactive Cost Estimator for city-level monthly &amp;
+                annual totals in local currency and NPR.
               </span>
             </div>
 
@@ -233,8 +233,8 @@ export function EstimatorPreview() {
           </div>
         </div>
 
-        {/* Right High-Contrast Deep Navy Breakdown Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071526] via-sq-navy to-sq-royal p-7 text-sq-white sm:p-10 lg:col-span-7">
+        {/* Right Clean Royal-to-Navy Breakdown Panel */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-7 text-sq-white sm:p-10 lg:col-span-7">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-sq-cobalt/30 blur-3xl"

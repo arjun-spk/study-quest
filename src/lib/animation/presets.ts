@@ -13,9 +13,9 @@ export const MOTION_DURATION = {
   /** Micro-interactions: buttons, icons, focus rings (150–250ms) */
   micro: 0.2,
   /** Standard UI transitions: dropdowns, tabs, form feedback (250–450ms) */
-  standard: 0.35,
+  standard: 0.36,
   /** Section & card scroll reveals (500–800ms) */
-  reveal: 0.65,
+  reveal: 0.72,
   /** Coordinated hero entrance sequences (800–1500ms) */
   hero: 1.0,
 } as const;

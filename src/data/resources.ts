@@ -61,7 +61,7 @@ export const PRE_CONSULTATION_CHECKLIST: readonly ChecklistItem[] = [
     stage: "Budget",
     title: "Discuss Family Budget Expectations in NPR",
     detail:
-      "Use Study Quest's upcoming Cost Estimator (Phase 4) to review realistic monthly and annual expenses.",
+      "Use Study Quest's Student Living Cost Estimator to review realistic monthly and annual expenses.",
   },
   {
     id: "chk-7",
@@ -141,13 +141,13 @@ export const STUDENT_FAQS: readonly FaqItem[] = [
     id: "faq-4",
     question: "How does currency conversion to Nepalese Rupees (NPR) work?",
     answer:
-      "When Phase 4 launches, the estimator will fetch current exchange rates from an external service and show both local currency and NPR side by side. If the external service is unavailable, it will gracefully fall back to the last stored rate with a clear last-updated notice.",
+      "The Student Living Cost Estimator fetches current exchange rates from an external service and displays both local currency and NPR side by side. If the external service is unavailable, it gracefully falls back to the last stored rate with a clear last-updated notice.",
   },
   {
     id: "faq-5",
     question: "Where is Study Quest located and how can I reach you?",
     answer:
-      "Our office is located at Chitwan, Bharatpur-1, Sahid Chowk. You can reach us by phone at 056-590772 or 985501453, or email info@studyquest.com.np.",
+      "Our office is located at Chitwan, Bharatpur-1, Sahid Chowk. You can reach us by phone at 056-590772, 9855013794, or 9855014531, or email info@studyquest.com.np.",
   },
   {
     id: "faq-6",

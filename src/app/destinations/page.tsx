@@ -37,7 +37,7 @@ export default function DestinationsPage() {
             className="inline-flex items-center gap-2 rounded-xl bg-sq-white px-5 py-2.5 text-sm font-semibold text-sq-navy shadow-sm transition-colors hover:bg-sq-ice"
           >
             <Calculator className="h-4 w-4 text-sq-royal" />
-            Cost Estimator Roadmap
+            Open Cost Estimator
           </Link>
         </PageHero>
 

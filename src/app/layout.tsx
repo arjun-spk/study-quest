@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import {
   BrandIntroLoader,
+  CustomCursor,
   MotionProvider,
   ScrollProgressBar,
 } from "@/components/motion";
@@ -69,6 +70,7 @@ export default function RootLayout({
         <MotionProvider>
           <BrandIntroLoader />
           <ScrollProgressBar />
+          <CustomCursor />
           {children}
         </MotionProvider>
       </body>

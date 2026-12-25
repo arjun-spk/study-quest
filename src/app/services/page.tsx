@@ -57,8 +57,8 @@ export default function ServicesPage() {
                   <StaggerItem key={service.id}>
                     <article className="group flex h-full flex-col rounded-2xl border border-sq-ice bg-sq-white p-7 shadow-sq-card transition-all duration-300 hover:-translate-y-1 hover:border-sq-royal/30 hover:shadow-sq-card-hover">
                       <div className="flex items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sq-ice text-sq-royal transition-colors group-hover:bg-sq-royal group-hover:text-sq-white">
-                          <Icon className="h-5 w-5" />
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white">
+                          <Icon className="h-5 w-5" strokeWidth={1.9} />
                         </div>
                         <span className="font-mono text-xs font-bold text-sq-royal/50">
                           0{idx + 1}

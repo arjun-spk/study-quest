@@ -200,6 +200,7 @@ export function LivingCostEstimator() {
   const [transport, setTransport] = useState<TransportationOption>("public");
   const [lifestyle, setLifestyle] = useState<LifestylePreset>("balanced");
   const [horizon, setHorizon] = useState<HorizonOption>("monthly");
+  const [bufferPct, setBufferPct] = useState<number>(0);
   const [hoveredKey, setHoveredKey] = useState<BreakdownKey | null>(null);
 
   // Side-by-side comparison state
@@ -319,10 +320,19 @@ export function LivingCostEstimator() {
     };
   }, [baseEstimate, activeLifestyle.multiplier]);
 
-  const horizonTotalLocal = scaledMonthly.totalLocal * activeHorizon.months;
-  const horizonTotalNpr = scaledMonthly.totalNpr * activeHorizon.months;
-  const annualTotalLocal = scaledMonthly.totalLocal * 12;
-  const annualTotalNpr = scaledMonthly.totalNpr * 12;
+  const bufferMultiplier = 1 + bufferPct / 100;
+  const horizonTotalLocal = Math.round(
+    scaledMonthly.totalLocal * activeHorizon.months * bufferMultiplier
+  );
+  const horizonTotalNpr = Math.round(
+    scaledMonthly.totalNpr * activeHorizon.months * bufferMultiplier
+  );
+  const annualTotalLocal = Math.round(
+    scaledMonthly.totalLocal * 12 * bufferMultiplier
+  );
+  const annualTotalNpr = Math.round(
+    scaledMonthly.totalNpr * 12 * bufferMultiplier
+  );
 
   // Comparison calculation (same lifestyle, accommodation & transport options)
   const compareResult = useMemo(() => {
@@ -333,23 +343,32 @@ export function LivingCostEstimator() {
       rates,
     });
     const m = activeLifestyle.multiplier;
+    const breakdown = {
+      accommodation: base.monthlyLocal.accommodation,
+      foodAndGroceries: Math.round(base.monthlyLocal.foodAndGroceries * m),
+      transportation: base.monthlyLocal.transportation,
+      utilities: Math.round(base.monthlyLocal.utilities * (1 + (m - 1) * 0.5)),
+      internetAndMobile: base.monthlyLocal.internetAndMobile,
+      personalExpenses: Math.round(base.monthlyLocal.personalExpenses * m),
+    };
     const monthlyLocal =
-      base.monthlyLocal.accommodation +
-      Math.round(base.monthlyLocal.foodAndGroceries * m) +
-      base.monthlyLocal.transportation +
-      Math.round(base.monthlyLocal.utilities * (1 + (m - 1) * 0.5)) +
-      base.monthlyLocal.internetAndMobile +
-      Math.round(base.monthlyLocal.personalExpenses * m);
+      breakdown.accommodation +
+      breakdown.foodAndGroceries +
+      breakdown.transportation +
+      breakdown.utilities +
+      breakdown.internetAndMobile +
+      breakdown.personalExpenses;
     const monthlyNpr = Math.round(monthlyLocal * base.exchangeRateToNpr);
     return {
       city: compareCity,
+      breakdown,
       monthlyLocal,
       monthlyNpr,
-      horizonLocal: monthlyLocal * activeHorizon.months,
-      horizonNpr: monthlyNpr * activeHorizon.months,
+      horizonLocal: Math.round(monthlyLocal * activeHorizon.months * bufferMultiplier),
+      horizonNpr: Math.round(monthlyNpr * activeHorizon.months * bufferMultiplier),
       rateToNpr: base.exchangeRateToNpr,
     };
-  }, [compareCity, accommodation, transport, rates, activeLifestyle.multiplier, activeHorizon.months]);
+  }, [compareCity, accommodation, transport, rates, activeLifestyle.multiplier, activeHorizon.months, bufferMultiplier]);
 
   const compareDiffNpr = compareResult.horizonNpr - horizonTotalNpr;
 
@@ -391,6 +410,7 @@ export function LivingCostEstimator() {
     setTransport("public");
     setLifestyle("balanced");
     setHorizon("monthly");
+    setBufferPct(0);
     setCompareEnabled(false);
   }
 
@@ -401,6 +421,7 @@ export function LivingCostEstimator() {
       `Housing: ${accommodation === "city-centre" ? "City Centre" : "Outside City Centre"}`,
       `Transport: ${TRANSPORT_OPTIONS.find((t) => t.id === transport)?.label}`,
       `Lifestyle: ${activeLifestyle.label}`,
+      `Contingency Buffer: ${bufferPct}%`,
       `Horizon: ${activeHorizon.label}`,
       `Total (${activeHorizon.label}): ${formatLocalCurrency(horizonTotalLocal, selectedCity.currency)} (${formatNpr(horizonTotalNpr)})`,
       `Total (Annual): ${formatLocalCurrency(annualTotalLocal, selectedCity.currency)} (${formatNpr(annualTotalNpr)})`,
@@ -655,6 +676,41 @@ export function LivingCostEstimator() {
               </p>
             </div>
 
+            {/* 6. Contingency Buffer */}
+            <div>
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-sq-royal">
+                  6. Contingency Buffer
+                </label>
+                <span className="font-mono text-xs font-bold text-sq-navy">
+                  +{bufferPct}%
+                </span>
+              </div>
+              <div className="mt-2.5 grid grid-cols-4 gap-2">
+                {[0, 5, 10, 15].map((pct) => {
+                  const active = bufferPct === pct;
+                  return (
+                    <button
+                      key={pct}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setBufferPct(pct)}
+                      className={`rounded-xl border py-2 text-xs font-bold transition-all ${
+                        active
+                          ? "border-sq-royal bg-sq-ice text-sq-royal ring-1 ring-sq-royal/25"
+                          : "border-sq-ice bg-sq-white text-sq-navy/75 hover:bg-sq-mist"
+                      }`}
+                    >
+                      {pct === 0 ? "None" : `+${pct}%`}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-1.5 text-[11px] text-sq-navy/55">
+                Optional safety margin for travel or unexpected seasonal expenses.
+              </p>
+            </div>
+
             {/* Compare Toggle */}
             <div className="border-t border-sq-ice pt-5">
               <button
@@ -682,7 +738,7 @@ export function LivingCostEstimator() {
         {/* RIGHT — Results & Breakdown Panel */}
         <div className="space-y-6 lg:col-span-7">
           {/* Summary Hero Card */}
-          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#071526] via-sq-navy to-sq-royal p-6 text-sq-white shadow-2xl sm:p-8">
+          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-6 text-sq-white shadow-2xl sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-sq-white/15 pb-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sq-ice/75">
@@ -1040,6 +1096,61 @@ export function LivingCostEstimator() {
                       : `${compareCity.name} estimates lower than ${selectedCity.name}.`}
                 </p>
               </div>
+            </div>
+
+            {/* Category-by-Category Comparison Table (in NPR) */}
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-sq-ice">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-sq-mist text-sq-navy">
+                  <tr>
+                    <th className="px-4 py-3 font-bold">Category ({activeHorizon.label})</th>
+                    <th className="px-4 py-3 font-bold">{selectedCity.name} (NPR)</th>
+                    <th className="px-4 py-3 font-bold">{compareCity.name} (NPR)</th>
+                    <th className="px-4 py-3 font-bold">Difference</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sq-ice">
+                  {BREAKDOWN_META.map((item) => {
+                    const leftNpr = Math.round(
+                      scaledMonthly.breakdown[item.key] *
+                        activeHorizon.months *
+                        baseEstimate.exchangeRateToNpr
+                    );
+                    const rightNpr = Math.round(
+                      compareResult.breakdown[item.key] *
+                        activeHorizon.months *
+                        compareResult.rateToNpr
+                    );
+                    const diff = rightNpr - leftNpr;
+                    return (
+                      <tr key={item.key} className="bg-sq-white">
+                        <td className="px-4 py-3 font-semibold text-sq-navy">
+                          {item.label}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-sq-navy/85">
+                          {formatNpr(leftNpr)}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-sq-navy/85">
+                          {formatNpr(rightNpr)}
+                        </td>
+                        <td
+                          className={`px-4 py-3 font-mono font-semibold ${
+                            diff > 0
+                              ? "text-sq-royal"
+                              : diff < 0
+                                ? "text-emerald-700"
+                                : "text-sq-navy/50"
+                          }`}
+                        >
+                          {diff === 0
+                            ? "—"
+                            : `${diff > 0 ? "+" : "-"}${formatNpr(Math.abs(diff))}`}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </motion.div>
         )}

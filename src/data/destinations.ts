@@ -26,6 +26,10 @@ export interface DestinationGuide {
   heroTitle: string;
   heroSubtitle: string;
   overview: string;
+  quickFacts: readonly {
+    label: string;
+    value: string;
+  }[];
   studyHighlights: readonly {
     title: string;
     detail: string;
@@ -54,6 +58,12 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Globally recognized institutions, practical career-focused programs, and welcoming coastal student cities across Australia.",
     overview:
       "Australia remains one of the most popular destinations for students from Nepal seeking internationally respected degrees, multicultural campuses, and practical learning environments. Prospective students can compare major student hubs before narrowing down their preferred city and living budget.",
+    quickFacts: [
+      { label: "Common Intakes", value: "February & July (plus select November)" },
+      { label: "Qualification Levels", value: "Vocational, Bachelor's, Master's & Research" },
+      { label: "Instruction Language", value: "English" },
+      { label: "Estimator Currency", value: "Australian Dollar (AUD → NPR)" },
+    ],
     studyHighlights: [
       {
         title: "Diverse Academic Pathways",
@@ -68,7 +78,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       {
         title: "City-Level Budget Planning",
         detail:
-          "Living expenses vary noticeably between inner-city areas and outer suburbs — compare options carefully in Phase 4.",
+          "Living expenses vary noticeably between inner-city areas and outer suburbs — compare options in our Student Living Cost Estimator.",
       },
       {
         title: "Connected Transport Networks",
@@ -80,7 +90,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Compare living preferences between larger metros (Sydney, Melbourne) and mid-sized capitals (Brisbane, Perth).",
       "Review accommodation location options — City Centre vs. Outside City Centre — before budgeting monthly costs.",
       "Prepare academic transcripts, English proficiency records, and your preferred intake timeline before consultation.",
-      "Note: Living-cost estimates in AUD and NPR will be powered by the Phase 4 Cost Estimator.",
+      "Compare monthly and annual estimates in AUD and NPR using the Student Living Cost Estimator.",
     ],
     cities: [
       {
@@ -119,6 +129,12 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Supportive learning environments, globally respected qualifications, and balanced student living in New Zealand.",
     overview:
       "New Zealand appeals to students looking for smaller class sizes, strong academic support, and a calm, welcoming lifestyle. Whether you prefer a lively harbour city or a dedicated university town, comparing cities early helps match your goals with your living budget.",
+    quickFacts: [
+      { label: "Common Intakes", value: "February & July" },
+      { label: "Qualification Levels", value: "Diplomas, Bachelor's, Master's & PhD" },
+      { label: "Instruction Language", value: "English" },
+      { label: "Estimator Currency", value: "New Zealand Dollar (NZD → NPR)" },
+    ],
     studyHighlights: [
       {
         title: "Supportive Campus Culture",
@@ -145,7 +161,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Evaluate city size and climate preferences across both the North Island and South Island.",
       "Consider public transit versus walking/cycling when planning monthly student transportation.",
       "Keep all academic and language test documents organized before booking a consultation.",
-      "Note: Verified NZD and NPR monthly cost estimates will launch in the Phase 4 Cost Estimator.",
+      "Compare monthly and annual NZD and NPR estimates using the Student Living Cost Estimator.",
     ],
     cities: [
       {
@@ -184,6 +200,12 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Historic universities, focused degree structures, and globally connected student cities across the UK.",
     overview:
       "The United Kingdom is home to centuries-old academic traditions alongside modern, industry-aligned programs. Focused course durations and strong international recognition make UK cities a compelling option for students planning both undergraduate and postgraduate studies.",
+    quickFacts: [
+      { label: "Common Intakes", value: "September (Primary) & January" },
+      { label: "Degree Structure", value: "Focused 3-yr Bachelor's · 1-yr Master's (typical)" },
+      { label: "Instruction Language", value: "English" },
+      { label: "Estimator Currency", value: "British Pound (GBP → NPR)" },
+    ],
     studyHighlights: [
       {
         title: "Focused Degree Structures",
@@ -210,7 +232,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Compare living inside London versus regional cities like Manchester, Birmingham, or Edinburgh.",
       "Clarify your preferred subject focus and degree level ahead of your consultation enquiry.",
       "Check both City Centre and Outside City Centre accommodation assumptions when budgeting.",
-      "Note: Verified GBP and NPR living-cost breakdowns will be available in the Phase 4 Cost Estimator.",
+      "Compare monthly and annual GBP and NPR living-cost breakdowns in the Student Living Cost Estimator.",
     ],
     cities: [
       {
@@ -249,6 +271,12 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Research innovation, flexible degree systems, and dynamic campus environments across major American cities.",
     overview:
       "The United States offers one of the widest selections of higher education institutions in the world, from major research universities to specialized colleges. Academic flexibility allows students to explore interdisciplinary courses while preparing for global career paths.",
+    quickFacts: [
+      { label: "Common Intakes", value: "Fall (August/September) & Spring (January)" },
+      { label: "Degree Structure", value: "Flexible 4-yr Bachelor's · 2-yr Master's (typical)" },
+      { label: "Instruction Language", value: "English" },
+      { label: "Estimator Currency", value: "US Dollar (USD → NPR)" },
+    ],
     studyHighlights: [
       {
         title: "Flexible Academic Systems",
@@ -275,7 +303,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "Understand how housing, utilities, and transportation needs vary significantly by US city.",
       "Review intake timelines early — major US intakes often require advance preparation.",
       "Bring your academic history and program preferences to discuss suitable options with Study Quest.",
-      "Note: Verified USD and NPR living-cost estimates will be served via the Phase 4 Cost Estimator.",
+      "Compare monthly and annual USD and NPR estimates using the Student Living Cost Estimator.",
     ],
     cities: [
       {
@@ -314,6 +342,12 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "A regional study destination spanning Germany, France, Finland, and Ireland — with country-by-country city planning.",
     overview:
       "Europe is treated as a regional destination on Study Quest so students can compare multiple countries side by side before selecting a city. Our initial European lineup covers four distinct countries — Germany, France, Finland, and Ireland — each supporting its own currency configuration and city choices in the upcoming Cost Estimator.",
+    quickFacts: [
+      { label: "Common Intakes", value: "September/October (Autumn) & Winter/Spring" },
+      { label: "Regional Coverage", value: "Germany, France, Finland & Ireland" },
+      { label: "Instruction Language", value: "English-taught programs & local languages" },
+      { label: "Estimator Currency", value: "Country-level EUR → NPR" },
+    ],
     studyHighlights: [
       {
         title: "Four Initial Countries",
@@ -340,7 +374,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "First select your preferred European country, then compare specific cities inside that country.",
       "Review local language considerations, climate, and student housing structures for each country.",
       "Bring your academic background to your consultation so our team can help narrow down the right country.",
-      "Note: Country → City EUR and NPR calculations will be powered by the Phase 4 Cost Estimator.",
+      "Compare Country → City EUR and NPR calculations in the Student Living Cost Estimator.",
     ],
     cities: [
       { name: "Berlin", country: "Germany", currency: "EUR", note: "Vibrant creative and tech capital with international student appeal." },

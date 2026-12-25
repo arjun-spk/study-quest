@@ -24,15 +24,15 @@ export const SITE_CONFIG = {
   organization: "Study Quest (Nepal)",
   logoPath: "/images/logo.png",
   contact: {
-    phones: ["056-590772", "985501453"] as const,
-    phone: "056-590772 / 985501453",
+    phones: ["056-590772", "9855013794", "9855014531"] as const,
+    phone: "056-590772 / 9855013794 / 9855014531",
     email: "info@studyquest.com.np",
     address: "Chitwan, Bharatpur-1, Sahid Chowk",
     hours: "Sun – Fri · 9:30 AM – 6:00 PM",
     socials: {
-      facebook: "https://facebook.com",
-      instagram: "https://instagram.com",
-      tiktok: "https://tiktok.com",
+      facebook: "https://www.facebook.com/studyquesteducation",
+      instagram: "https://www.instagram.com/studyquestchitwan?jplx=ZDNlZDc0MzIxNw==",
+      tiktok: "https://www.tiktok.com/@studyquest_education?is_from_webapp=1&sender_device=pc",
     },
   },
 } as const;
