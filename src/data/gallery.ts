@@ -2,120 +2,96 @@ import type { GalleryCategory, GalleryItem } from "@/types";
 
 export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   "All",
-  "Events",
-  "Student Achievements",
-  "University Visits",
+  "Educational Exhibitions",
   "Consultancy Activities",
   "Workshops & Seminars",
-  "Office",
-  "Educational Exhibitions",
+  "Student Achievements",
+  "University Visits",
 ] as const;
 
-/**
- * Structured Gallery Data (Change Request 02)
- * Designed for seamless migration to the optional Admin Edition database later.
- *
- * IMPORTANT: All entries below are explicitly marked `isPlaceholder: true` until
- * Study Quest Management provides verified official photographs.
- */
 export const GALLERY_ITEMS: readonly GalleryItem[] = [
   {
     id: "gal-01",
-    title: "Annual International Education Fair",
+    title: "International Education Fair & Exhibition",
     category: "Educational Exhibitions",
     description:
-      "Placeholder frame reserved for Study Quest education exhibition photography featuring university booths and student counselling desks.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
+      "Students meeting university representatives and exploring admissions, scholarships, and study options across global destinations.",
+    dateLabel: "Education Fair",
+    isPlaceholder: false,
     aspect: "landscape",
     palette: "navy",
+    imageSrc: "/images/gallery/education-fair.jpg",
   },
   {
     id: "gal-02",
-    title: "One-on-One Academic Counselling",
+    title: "European Study Options Counselling",
     category: "Consultancy Activities",
     description:
-      "Placeholder frame reserved for verified photographs of student guidance sessions inside the Study Quest office.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "square",
+      "Dedicated one-on-one counselling session guiding students through European degree pathways, entry requirements, and career prospects.",
+    dateLabel: "Counselling Session",
+    isPlaceholder: false,
+    aspect: "landscape",
     palette: "royal",
+    imageSrc: "/images/gallery/european-options-counselling.jpg",
   },
   {
     id: "gal-03",
-    title: "University Representative Visit — UK",
-    category: "University Visits",
-    description:
-      "Placeholder frame reserved for visiting partner university delegation sessions and student Q&A briefings.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "landscape",
-    palette: "cobalt",
-  },
-  {
-    id: "gal-04",
     title: "Pre-Departure Orientation Seminar",
     category: "Workshops & Seminars",
     description:
-      "Placeholder frame reserved for student preparation workshops covering accommodation, travel, and cultural readiness.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "portrait",
-    palette: "royal",
+      "Comprehensive orientation covering travel essentials, accommodation tips, cultural readiness, and student support before departure.",
+    dateLabel: "Orientation Seminar",
+    isPlaceholder: false,
+    aspect: "landscape",
+    palette: "cobalt",
+    imageSrc: "/images/gallery/pre-departure-seminar.jpg",
+  },
+  {
+    id: "gal-04",
+    title: "Student Departure & Family Farewell",
+    category: "Student Achievements",
+    description:
+      "Celebrating the proud moment as students prepare to begin their international education journey with support from their families.",
+    dateLabel: "Student Departure",
+    isPlaceholder: false,
+    aspect: "landscape",
+    palette: "navy",
+    imageSrc: "/images/gallery/student-departure.jpg",
   },
   {
     id: "gal-05",
-    title: "Study Quest Reception & Consultation Space",
-    category: "Office",
+    title: "Student Life in London, United Kingdom",
+    category: "University Visits",
     description:
-      "Placeholder frame reserved for official Study Quest office interior, waiting lounge, and counselling rooms.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
+      "International students enjoying vibrant campus culture and historic landmarks in the heart of London.",
+    dateLabel: "United Kingdom",
+    isPlaceholder: false,
     aspect: "landscape",
-    palette: "ice",
+    palette: "royal",
+    imageSrc: "/images/gallery/london-student-life.jpg",
   },
   {
     id: "gal-06",
-    title: "Student Milestone & Departure Moments",
-    category: "Student Achievements",
+    title: "International University Campus Life",
+    category: "University Visits",
     description:
-      "Placeholder frame reserved for approved student achievement highlights and graduation stories shared with consent.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "square",
-    palette: "navy",
+      "Sunlit university courtyard bringing together students from around the world in a welcoming academic environment.",
+    dateLabel: "Campus Life",
+    isPlaceholder: false,
+    aspect: "landscape",
+    palette: "cobalt",
+    imageSrc: "/images/gallery/university-campus-life.jpg",
   },
   {
     id: "gal-07",
-    title: "European Study Options Briefing",
-    category: "Events",
-    description:
-      "Placeholder frame reserved for Study Quest information events highlighting Germany, France, Finland, and Ireland.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "landscape",
-    palette: "cobalt",
-  },
-  {
-    id: "gal-08",
-    title: "Financial Planning & Living Cost Workshop",
+    title: "Financial Planning & Living Cost Guidance",
     category: "Workshops & Seminars",
     description:
-      "Placeholder frame reserved for seminars helping prospective students understand monthly budgeting and NPR conversion.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "square",
+      "Practical budgeting support helping students and families plan tuition, accommodation, and monthly living expenses clearly.",
+    dateLabel: "Financial Planning",
+    isPlaceholder: false,
+    aspect: "landscape",
     palette: "ice",
-  },
-  {
-    id: "gal-09",
-    title: "Australian Institution Campus Showcase",
-    category: "University Visits",
-    description:
-      "Placeholder frame reserved for campus showcase sessions and program briefing visits with institutional representatives.",
-    dateLabel: "Placeholder · Official photo pending",
-    isPlaceholder: true,
-    aspect: "portrait",
-    palette: "navy",
+    imageSrc: "/images/gallery/financial-planning.jpg",
   },
 ] as const;

@@ -116,8 +116,7 @@ export function GalleryExperience() {
             No items in this category yet
           </h3>
           <p className="mt-1 max-w-md text-sm text-sq-navy/65">
-            Official photographs for this category will appear here once
-            supplied by Study Quest Management.
+            No photos are available under this category right now.
           </p>
           <button
             type="button"
@@ -219,8 +218,13 @@ export function GalleryExperience() {
               </div>
 
               {/* Lightbox Media */}
-              <div className="relative aspect-[16/10] w-full bg-sq-mist">
-                <GalleryArtwork item={activeItem} />
+              <div className="relative aspect-[16/10] w-full bg-sq-navy">
+                <GalleryArtwork
+                  item={activeItem}
+                  fit="contain"
+                  sizes="(max-width: 1024px) 100vw, 900px"
+                  priority
+                />
 
                 {/* Prev / Next Controls */}
                 {filteredItems.length > 1 && (

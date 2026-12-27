@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Camera, Info } from "lucide-react";
+import { Camera } from "lucide-react";
 import { Footer, Navbar } from "@/components/layout";
 import { AnimatedBackground, RevealOnScroll } from "@/components/motion";
 import { GalleryExperience } from "@/components/gallery/GalleryExperience";
@@ -7,7 +7,7 @@ import { GalleryExperience } from "@/components/gallery/GalleryExperience";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Explore Study Quest events, student achievements, university visits, consultancy activities, workshops, office spaces, and educational exhibitions.",
+    "Explore Study Quest events, student achievements, university visits, consultancy activities, workshops, and educational exhibitions.",
 };
 
 export default function GalleryPage() {
@@ -15,7 +15,7 @@ export default function GalleryPage() {
     <div className="flex min-h-screen flex-col bg-sq-white text-sq-navy">
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Gallery Hero */}
         <AnimatedBackground variant="hero" className="border-b border-sq-ice py-16 sm:py-20">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -32,23 +32,10 @@ export default function GalleryPage() {
             </RevealOnScroll>
             <RevealOnScroll variant="up" delay={0.14}>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-sq-navy/75 sm:text-lg">
-                Browse events, workshops, university visits, student
-                achievements, educational exhibitions, and office spaces. Filter
-                by category or open any frame in the accessible lightbox.
+                Explore highlights from our education fairs, counselling
+                sessions, pre-departure seminars, university campus life, and
+                student departures.
               </p>
-            </RevealOnScroll>
-            <RevealOnScroll variant="up" delay={0.2}>
-              <div className="mt-6 inline-flex items-start gap-2.5 rounded-xl border border-sq-royal/15 bg-sq-white/90 px-4 py-3 text-xs leading-relaxed text-sq-navy/75 shadow-xs">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-sq-royal" />
-                <span>
-                  <strong className="font-semibold text-sq-navy">
-                    Placeholder Notice:
-                  </strong>{" "}
-                  All frames below are labelled placeholder assets pending
-                  official photographs from Study Quest Management. No stock
-                  photos are presented as actual Study Quest events.
-                </span>
-              </div>
             </RevealOnScroll>
           </div>
         </AnimatedBackground>

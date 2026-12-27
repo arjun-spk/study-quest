@@ -357,9 +357,8 @@ export default function HomePage() {
                     Inside Study Quest
                   </h2>
                   <p className="mt-2 text-sm text-sq-navy/70 sm:text-base">
-                    Events, seminars, university visits, exhibitions, and office
-                    moments. Placeholder frames shown until official photos are
-                    added.
+                    Highlights from education fairs, counselling sessions,
+                    pre-departure seminars, campus life, and student departures.
                   </p>
                 </div>
                 <Link

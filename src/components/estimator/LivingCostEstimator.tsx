@@ -426,7 +426,7 @@ export function LivingCostEstimator() {
       `Total (${activeHorizon.label}): ${formatLocalCurrency(horizonTotalLocal, selectedCity.currency)} (${formatNpr(horizonTotalNpr)})`,
       `Total (Annual): ${formatLocalCurrency(annualTotalLocal, selectedCity.currency)} (${formatNpr(annualTotalNpr)})`,
       `Exchange Rate: 1 ${selectedCity.currency} = ${baseEstimate.exchangeRateToNpr} NPR (${baseEstimate.isFallbackRate ? "Cached Fallback" : "Live"}, ${formatRateDate(baseEstimate.rateRetrievedAt)})`,
-      `Note: Configurable sample estimate for planning only.`,
+      `Note: Estimated figures for planning and comparison only.`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -985,9 +985,9 @@ export function LivingCostEstimator() {
                 </p>
                 <p className="mt-1">
                   All figures displayed are{" "}
-                  <strong>configurable sample estimates</strong> for planning
-                  and comparison only. Actual expenses vary by personal
-                  lifestyle, neighbourhood, season, and exchange rate changes.
+                  <strong>estimated living costs</strong> for planning and
+                  comparison only. Actual expenses vary by personal lifestyle,
+                  neighbourhood, season, and exchange rate changes.
                 </p>
               </div>
             </div>
