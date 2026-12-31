@@ -147,6 +147,16 @@ export const ESTIMATOR_PREVIEW_DATA: readonly EstimatorPreviewItem[] = [
     sampleNprLabel: "Live FX + Cached Fallback to NPR",
   },
   {
+    slug: "south-korea",
+    label: "South Korea",
+    shortLabel: "KR",
+    sampleCity: "Seoul · Busan · Incheon · Daegu",
+    currency: "KRW",
+    shares: { accommodation: 39, food: 28, transport: 10, utilitiesAndMobile: 11, personal: 12 },
+    sampleMonthlyLabel: "KRW · Monthly & Annual",
+    sampleNprLabel: "Live FX + Cached Fallback to NPR",
+  },
+  {
     slug: "europe",
     label: "Europe",
     shortLabel: "EU",

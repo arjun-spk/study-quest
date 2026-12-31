@@ -11,6 +11,8 @@ import {
 } from "framer-motion";
 import { ArrowRight, Globe2, MapPin, Pause } from "lucide-react";
 import { DestinationArtwork } from "@/components/ui/DestinationArtwork";
+import { DESTINATION_STUDY_BASELINES } from "@/data/estimator";
+import { formatCurrencyCodeAmount } from "@/lib/estimator/calculate";
 import {
   useIsTouchDevice,
   usePrefersReducedMotion,
@@ -262,10 +264,15 @@ export function HeroGlobeVisual() {
 
           {/* Pinned Card Footer */}
           <div className="flex items-center justify-between border-t border-sq-white/12 pt-4">
-            <span className="text-xs font-medium text-sq-white/60">
-              {active.isRegional
-                ? "4 Countries · 8 Cities"
-                : `${active.countries[0].cities.length} Featured Cities`}
+            <span className="text-xs font-medium text-sq-white/70">
+              {DESTINATION_STUDY_BASELINES[active.slug].annualTuitionLocal !== null
+                ? `Est. ${formatCurrencyCodeAmount(
+                    DESTINATION_STUDY_BASELINES[active.slug].annualTuitionLocal!,
+                    DESTINATION_STUDY_BASELINES[active.slug].currency
+                  )}/yr`
+                : active.isRegional
+                  ? "4 Countries · 8 Cities"
+                  : `${active.countries[0].cities.length} Featured Cities`}
             </span>
             <Link
               href={`/destinations/${active.slug}`}

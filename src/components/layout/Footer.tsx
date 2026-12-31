@@ -54,6 +54,10 @@ function TikTokIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-sq-navy text-sq-white">
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-gradient-to-r from-sq-navy via-sq-cobalt/60 to-sq-navy"
+      />
       {/* Subtle decorative arc geometry */}
       <svg
         aria-hidden="true"

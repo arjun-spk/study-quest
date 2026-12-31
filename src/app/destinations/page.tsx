@@ -3,18 +3,22 @@ import Link from "next/link";
 import { ArrowRight, Calculator, Globe2, MapPin } from "lucide-react";
 import { Footer, Navbar } from "@/components/layout";
 import {
+  AnimatedCard,
   RevealOnScroll,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion";
+import { DestinationUniversitiesShowcase } from "@/components/destinations/DestinationUniversitiesShowcase";
 import { PageHero } from "@/components/shared/PageHero";
 import { DestinationArtwork } from "@/components/ui/DestinationArtwork";
+import { DESTINATION_STUDY_BASELINES } from "@/data/estimator";
+import { formatCurrencyCodeAmount } from "@/lib/estimator/calculate";
 import { DESTINATIONS } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Study Destinations",
   description:
-    "Compare Study Quest's five international study destinations: Australia, New Zealand, the United Kingdom, the United States, and Europe.",
+    "Compare Study Quest's six international study destinations: Australia, New Zealand, the United Kingdom, the United States, South Korea (Registration Opens Jan 8), and Europe.",
 };
 
 export default function DestinationsPage() {
@@ -24,9 +28,9 @@ export default function DestinationsPage() {
 
       <main className="flex-1">
         <PageHero
-          eyebrow="Study Destinations"
-          title="Compare Five Global Study Pathways"
-          subtitle="Explore Australia, New Zealand, the United Kingdom, the United States, and Europe (Germany, France, Finland, Ireland) — each with dedicated city guidance and currency support."
+          eyebrow="6 Study Destinations"
+          title="Compare Six Global Study Pathways"
+          subtitle="Explore Australia, New Zealand, the United Kingdom, the United States, South Korea (Registration Opens Jan 8), and Europe — with verified university lists popular among Nepali students."
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Study Destinations" },
@@ -45,69 +49,91 @@ export default function DestinationsPage() {
         <section className="py-16 sm:py-22">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <StaggerContainer className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {DESTINATIONS.map((dest) => (
-                <StaggerItem
-                  key={dest.slug}
-                  className={dest.slug === "europe" ? "md:col-span-2 lg:col-span-2" : ""}
-                >
-                  <Link
-                    href={`/destinations/${dest.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sq-ice bg-sq-white shadow-sq-card transition-all duration-300 hover:-translate-y-1 hover:shadow-sq-card-hover"
+              {DESTINATIONS.map((dest) => {
+                const baseline = DESTINATION_STUDY_BASELINES[dest.slug];
+                return (
+                <StaggerItem key={dest.slug}>
+                  <AnimatedCard
+                    maxTilt={3.5}
+                    spotlight={false}
+                    cursorLabel="Explore"
+                    className="h-full rounded-2xl"
                   >
-                    <div className="relative h-56 overflow-hidden">
-                      <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
-                        <DestinationArtwork slug={dest.slug} />
-                      </div>
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-sq-navy/85 via-sq-navy/25 to-transparent"
-                      />
-                      <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
-                        <span className="rounded-full bg-sq-white/95 px-3 py-1 font-mono text-[11px] font-bold text-sq-navy">
-                          {dest.code}
-                        </span>
-                        <span className="rounded-full bg-sq-navy/70 px-3 py-1 font-mono text-[11px] font-semibold text-sq-ice backdrop-blur-xs">
-                          {dest.currencies.join(" / ")}
-                        </span>
-                      </div>
-                      <div className="absolute inset-x-5 bottom-4 text-sq-white">
-                        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-sq-ice/90">
-                          {dest.isRegional ? (
-                            <Globe2 className="h-3.5 w-3.5" />
-                          ) : (
-                            <MapPin className="h-3.5 w-3.5" />
-                          )}
-                          {dest.regionLabel}
-                        </p>
-                        <h2 className="text-2xl font-bold">{dest.name}</h2>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-1 flex-col p-6">
-                      <p className="text-sm leading-relaxed text-sq-navy/75">
-                        {dest.summary}
-                      </p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {dest.highlights.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-md bg-sq-mist px-2.5 py-1 text-xs font-medium text-sq-navy/80"
-                          >
-                            {item}
+                    <Link
+                      href={`/destinations/${dest.slug}`}
+                      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-sq-white [box-shadow:0_1px_2px_rgba(11,31,58,0.06),0_6px_16px_rgba(11,31,58,0.05)] transition-all duration-300 ease-out hover:border-sq-royal/40 hover:[box-shadow:0_12px_28px_rgba(11,31,58,0.12),0_4px_10px_rgba(20,93,160,0.08)]"
+                    >
+                      <div className="relative h-56 overflow-hidden">
+                        <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
+                          <DestinationArtwork slug={dest.slug} />
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-sq-navy/88 via-sq-navy/25 to-transparent"
+                        />
+                        <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full bg-sq-white/95 px-3 py-1 font-mono text-[11px] font-bold text-sq-navy">
+                              {dest.code}
+                            </span>
+                            {dest.notice && (
+                              <span className="rounded-full bg-[#FDE047] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-sq-navy shadow-xs">
+                                {dest.notice}
+                              </span>
+                            )}
+                            {baseline.annualTuitionLocal !== null && (
+                              <span className="rounded-full bg-sq-navy/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-sq-ice backdrop-blur-xs">
+                                Est. {formatCurrencyCodeAmount(baseline.annualTuitionLocal, baseline.currency)}/yr
+                              </span>
+                            )}
+                          </div>
+                          <span className="rounded-full bg-sq-navy/75 px-3 py-1 font-mono text-[11px] font-semibold text-sq-ice backdrop-blur-xs">
+                            {dest.currencies.join(" / ")}
                           </span>
-                        ))}
+                        </div>
+                        <div className="absolute inset-x-5 bottom-4 text-sq-white">
+                          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-sq-ice/90">
+                            {dest.isRegional ? (
+                              <Globe2 className="h-3.5 w-3.5" />
+                            ) : (
+                              <MapPin className="h-3.5 w-3.5" />
+                            )}
+                            {dest.regionLabel}
+                          </p>
+                          <h2 className="text-2xl font-bold">{dest.name}</h2>
+                        </div>
                       </div>
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-sq-royal">
-                        Open {dest.name} Guide
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </Link>
+
+                      <div className="flex flex-1 flex-col p-6">
+                        <p className="text-sm leading-relaxed text-sq-navy/75">
+                          {dest.summary}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {dest.highlights.map((item) => (
+                            <span
+                              key={item}
+                              className="rounded-md bg-sq-mist px-2.5 py-1 text-xs font-medium text-sq-navy/80"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-sq-royal">
+                          Open {dest.name} Guide
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </Link>
+                  </AnimatedCard>
                 </StaggerItem>
-              ))}
+                );
+              })}
             </StaggerContainer>
           </div>
         </section>
+
+        {/* Animated Universities & Colleges Showcase Across All 5 Destinations */}
+        <DestinationUniversitiesShowcase />
 
         {/* Comparison Table */}
         <section className="border-t border-sq-ice bg-sq-mist py-16 sm:py-22">

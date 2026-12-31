@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Globe2, MapPin, ShieldCheck } from "lucide-react";
-import { RevealOnScroll, StaggerContainer, StaggerItem } from "@/components/motion";
+import {
+  AnimatedCard,
+  RevealOnScroll,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion";
 import { InteractiveGlobeCanvas } from "@/components/home/InteractiveGlobeCanvas";
 import { SITE_CONFIG } from "@/lib/brand";
 
@@ -38,13 +43,13 @@ export function WhyChooseStudyQuest() {
   return (
     <section className="bg-sq-white py-20 sm:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-sq-ice bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-7 text-sq-white shadow-2xl sm:p-12">
+        <div className="overflow-hidden rounded-[2rem] border border-sq-royal/15 bg-gradient-to-br from-[#071529] via-[#0F3666] to-[#145DA0] p-7 text-sq-white shadow-[0_24px_60px_rgba(11,31,58,0.22)] sm:p-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left 3D Globe Visual */}
             <div className="flex flex-col items-center justify-center lg:col-span-5">
               <InteractiveGlobeCanvas />
-              <p className="mt-2 text-center text-xs text-sq-ice/70">
-                Drag Earth in any direction · Nepal connected to 5 global destinations
+              <p className="mt-2 text-center text-xs text-sq-ice/75">
+                Drag Earth in any direction · Hover country flags to inspect routes
               </p>
             </div>
 
@@ -64,8 +69,11 @@ export function WhyChooseStudyQuest() {
                   const Icon = pillar.icon;
                   return (
                     <StaggerItem key={pillar.title}>
-                      <div className="group h-full rounded-2xl border border-sq-white/15 bg-sq-white/10 p-5 backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-sq-white/30 hover:bg-sq-white/14">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sq-white/25 to-sq-white/10 text-sq-white ring-1 ring-sq-white/20 transition-transform duration-300 group-hover:scale-105">
+                      <AnimatedCard
+                        maxTilt={4}
+                        className="group h-full rounded-2xl border border-sq-white/15 bg-sq-white/10 p-5 backdrop-blur-xs transition-all duration-300 hover:border-sq-white/35 hover:bg-sq-white/15"
+                      >
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sq-white/25 to-sq-white/10 text-sq-white ring-1 ring-sq-white/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                           <Icon className="h-5 w-5" strokeWidth={1.9} />
                         </div>
                         <h3 className="mt-3.5 text-base font-bold text-sq-white">
@@ -74,7 +82,7 @@ export function WhyChooseStudyQuest() {
                         <p className="mt-1.5 text-xs leading-relaxed text-sq-ice/80 sm:text-sm">
                           {pillar.detail}
                         </p>
-                      </div>
+                      </AnimatedCard>
                     </StaggerItem>
                   );
                 })}

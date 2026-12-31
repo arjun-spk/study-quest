@@ -12,6 +12,7 @@ import {
 import { Footer, Navbar } from "@/components/layout";
 import {
   AnimatedBackground,
+  AnimatedCard,
   RevealOnScroll,
   StaggerContainer,
   StaggerItem,
@@ -48,29 +49,43 @@ export default function ServicesPage() {
         />
 
         {/* Services Grid */}
-        <section className="py-16 sm:py-22">
+        <section className="py-20 sm:py-26">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerContainer className="mt-6 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {CONSULTANCY_SERVICES.map((service, idx) => {
                 const Icon = SERVICE_ICONS[service.icon];
                 return (
                   <StaggerItem key={service.id}>
-                    <article className="group flex h-full flex-col rounded-2xl border border-sq-ice bg-sq-white p-7 shadow-sq-card transition-all duration-300 hover:-translate-y-1 hover:border-sq-royal/30 hover:shadow-sq-card-hover">
-                      <div className="flex items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white">
-                          <Icon className="h-5 w-5" strokeWidth={1.9} />
-                        </div>
-                        <span className="font-mono text-xs font-bold text-sq-royal/50">
+                    <AnimatedCard
+                      maxTilt={4.5}
+                      className="group relative flex h-full flex-col justify-between rounded-2xl bg-sq-white px-7 pb-6 pt-10 [--sq-uiverse-shadow:0_1px_2px_0_rgba(11,31,58,0.14),0_4px_14px_2px_rgba(20,93,160,0.1)] [box-shadow:var(--sq-uiverse-shadow)] transition-shadow duration-300 hover:[--sq-uiverse-shadow:0_6px_16px_0_rgba(11,31,58,0.16),0_12px_28px_4px_rgba(20,93,160,0.16)]"
+                    >
+                      {/* Floating Overlapping Service Icon */}
+                      <span className="relative mx-auto -mt-17 mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-sq-ice bg-gradient-to-br from-sq-navy to-sq-royal text-sq-white shadow-[0_8px_20px_rgba(11,31,58,0.18)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                        <Icon className="h-6 w-6" strokeWidth={1.9} />
+                      </span>
+
+                      <div className="flex-1">
+                        <h2 className="text-xl font-bold text-sq-navy transition-colors group-hover:text-sq-royal">
+                          {service.title}
+                        </h2>
+                        <p className="mt-2.5 text-sm leading-relaxed text-sq-navy/75">
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between border-t border-sq-ice pt-4">
+                        <Link
+                          href="/book-appointment"
+                          className="text-xs font-semibold text-sq-royal underline-offset-2 transition-colors hover:text-sq-navy hover:underline"
+                        >
+                          Enquire Now
+                        </Link>
+                        <span className="rounded-lg bg-sq-ice px-3 py-1 font-mono text-xs font-bold text-sq-royal transition-colors duration-200 group-hover:bg-sq-navy group-hover:text-sq-white">
                           0{idx + 1}
                         </span>
                       </div>
-                      <h2 className="mt-5 text-xl font-bold text-sq-navy">
-                        {service.title}
-                      </h2>
-                      <p className="mt-2.5 text-sm leading-relaxed text-sq-navy/75">
-                        {service.description}
-                      </p>
-                    </article>
+                    </AnimatedCard>
                   </StaggerItem>
                 );
               })}

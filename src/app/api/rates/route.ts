@@ -7,6 +7,7 @@ const TARGET_CURRENCIES: readonly CurrencyCode[] = [
   "NZD",
   "GBP",
   "USD",
+  "KRW",
   "EUR",
 ] as const;
 
@@ -29,7 +30,7 @@ function parseRatesToNpr(
     // If the API returns base = NPR (1 NPR = x AUD), invert to get 1 AUD = y NPR.
     const toNpr = baseIsNpr ? 1 / val : val;
     if (!Number.isFinite(toNpr) || toNpr <= 0) return null;
-    result[code] = Number(toNpr.toFixed(2));
+    result[code] = Number(toNpr.toFixed(toNpr < 1 ? 4 : 2));
   }
 
   return result;

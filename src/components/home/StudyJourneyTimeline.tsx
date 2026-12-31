@@ -123,10 +123,10 @@ export function StudyJourneyTimeline() {
 
               {/* Step Copy Card */}
               <div
-                className={`mt-6 flex-1 rounded-2xl border p-5 transition-all duration-300 ${
+                className={`mt-6 flex-1 rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-sq-card-hover ${
                   isReached
-                    ? "border-sq-royal/20 bg-sq-white shadow-sq-card"
-                    : "border-transparent bg-sq-white/50"
+                    ? "border-sq-royal/25 bg-sq-white shadow-sq-card"
+                    : "border-sq-ice/70 bg-sq-white/75 hover:border-sq-royal/20 hover:bg-sq-white"
                 }`}
               >
                 <h3

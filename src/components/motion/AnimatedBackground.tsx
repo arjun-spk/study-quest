@@ -61,13 +61,13 @@ export function AnimatedBackground({
 
   if (variant === "navy") {
     return (
-      <div className={`relative overflow-hidden bg-sq-navy ${className}`}>
+      <div className={`relative overflow-hidden bg-[#071529] ${className}`}>
         <div
           aria-hidden="true"
           className="sq-animated-gradient pointer-events-none absolute inset-0 opacity-95"
           style={{
             backgroundImage:
-              "linear-gradient(125deg, #0B1F3A 0%, #103566 38%, #145DA0 74%, #1E73BE 100%)",
+              "linear-gradient(128deg, #071529 0%, #0C284D 36%, #134D8A 72%, #1C69B3 100%)",
           }}
         />
         {/* Subtle world-map dot grid */}
@@ -116,8 +116,8 @@ export function AnimatedBackground({
           />
           <circle cx="240" cy="195" r="3.5" fill="#E8F1FA" />
           <circle cx="240" cy="195" r="10" stroke="#8CC3F5" strokeOpacity="0.45" className="sq-pulse-soft" />
-          <circle cx="640" cy="255" r="4" fill="#FFFFFF" />
-          <circle cx="640" cy="255" r="11" stroke="#E8F1FA" strokeOpacity="0.4" className="sq-pulse-soft" />
+          <circle cx="640" cy="255" r="4" fill="#FDE047" />
+          <circle cx="640" cy="255" r="11" stroke="#F59E0B" strokeOpacity="0.45" className="sq-pulse-soft" />
           <circle cx="960" cy="165" r="3.5" fill="#E8F1FA" />
           <circle cx="960" cy="165" r="10" stroke="#8CC3F5" strokeOpacity="0.45" className="sq-pulse-soft" />
         </svg>

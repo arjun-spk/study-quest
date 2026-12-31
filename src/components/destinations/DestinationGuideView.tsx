@@ -15,6 +15,7 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion";
+import { DestinationUniversitiesShowcase } from "@/components/destinations/DestinationUniversitiesShowcase";
 import { DestinationArtwork } from "@/components/ui/DestinationArtwork";
 import {
   DESTINATION_GUIDE_LIST,
@@ -87,6 +88,11 @@ export function DestinationGuideView({ guide }: DestinationGuideViewProps) {
                   <span className="rounded-full border border-sq-white/25 bg-sq-navy/50 px-3 py-1 font-mono text-xs font-semibold text-sq-ice backdrop-blur-xs">
                     {guide.currencyLabel}
                   </span>
+                  {guide.notice && (
+                    <span className="rounded-full bg-[#FDE047] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-sq-navy shadow-xs">
+                      {guide.notice}
+                    </span>
+                  )}
                 </div>
               </RevealOnScroll>
 
@@ -311,6 +317,12 @@ export function DestinationGuideView({ guide }: DestinationGuideViewProps) {
             </StaggerContainer>
           </div>
         </section>
+
+        {/* Featured Famous Universities & Colleges */}
+        <DestinationUniversitiesShowcase
+          destinationSlug={guide.slug}
+          destinationName={guide.name}
+        />
 
         {/* Explore Other Destinations Switcher */}
         <section className="bg-sq-white py-16 sm:py-20">

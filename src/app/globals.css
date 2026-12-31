@@ -133,6 +133,31 @@
   animation-play-state: paused;
 }
 
+/* Specular diagonal sheen sweep on hover for premium buttons & cards */
+.sq-sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.sq-sheen-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-115%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.sq-sheen-hover:hover::after {
+  transform: translateX(115%) skewX(-18deg);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -187,6 +212,10 @@
     .sq-orb-drift,
     .sq-marquee-track {
       animation: none !important;
+    }
+
+    .sq-sheen-hover::after {
+      display: none !important;
     }
   }
 }

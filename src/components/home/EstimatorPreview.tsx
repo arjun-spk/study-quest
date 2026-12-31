@@ -14,7 +14,9 @@ import {
   Info,
   Shuffle,
 } from "lucide-react";
+import { DESTINATION_STUDY_BASELINES } from "@/data/estimator";
 import { ESTIMATOR_PREVIEW_DATA } from "@/data/homepage";
+import { formatCurrencyCodeAmount } from "@/lib/estimator/calculate";
 import { MOTION_EASE } from "@/lib/animation/presets";
 import type {
   AccommodationOption,
@@ -61,6 +63,7 @@ export function EstimatorPreview() {
   const active =
     ESTIMATOR_PREVIEW_DATA.find((d) => d.slug === selectedSlug) ??
     ESTIMATOR_PREVIEW_DATA[0];
+  const studyBaseline = DESTINATION_STUDY_BASELINES[selectedSlug];
 
   const adjustedShares = useMemo(() => {
     const accFactor = accommodation === "city-centre" ? 1.15 : 0.85;
@@ -234,7 +237,7 @@ export function EstimatorPreview() {
         </div>
 
         {/* Right Clean Royal-to-Navy Breakdown Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-7 text-sq-white sm:p-10 lg:col-span-7">
+        <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#071529] via-[#0F3666] to-[#145DA0] p-7 text-sq-white sm:p-10 lg:col-span-7">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-sq-cobalt/30 blur-3xl"
@@ -311,10 +314,15 @@ export function EstimatorPreview() {
           <div className="relative mt-8 grid gap-3 border-t border-sq-white/15 pt-5 sm:grid-cols-2">
             <div className="rounded-xl border border-sq-white/10 bg-sq-white/8 px-4 py-3">
               <p className="text-[11px] uppercase tracking-wider text-sq-ice/70">
-                Local Output
+                {studyBaseline.annualTuitionLocal !== null
+                  ? "Est. Annual Tuition + Travel"
+                  : "Local Output"}
               </p>
-              <p className="mt-0.5 text-sm font-semibold text-sq-white">
-                {active.sampleMonthlyLabel}
+              <p className="mt-0.5 font-mono text-sm font-semibold text-sq-white">
+                {studyBaseline.annualTuitionLocal !== null &&
+                studyBaseline.travelExpensesLocal !== null
+                  ? `${formatCurrencyCodeAmount(studyBaseline.annualTuitionLocal, studyBaseline.currency)} + ${formatCurrencyCodeAmount(studyBaseline.travelExpensesLocal, studyBaseline.currency)} travel`
+                  : active.sampleMonthlyLabel}
               </p>
             </div>
             <div className="rounded-xl border border-sq-white/10 bg-sq-white/8 px-4 py-3">

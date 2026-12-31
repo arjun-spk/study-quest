@@ -33,6 +33,16 @@ export function MotionProvider({
       touchMultiplier: 1.15,
     });
 
+    // Keep GSAP ScrollTrigger synchronized with Lenis smooth scroll if loaded
+    let scrollTriggerRef: { update: () => void } | null = null;
+    void import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+      scrollTriggerRef = ScrollTrigger;
+    });
+
+    lenis.on("scroll", () => {
+      scrollTriggerRef?.update();
+    });
+
     let rafId = 0;
 
     function raf(time: number) {

@@ -12,6 +12,7 @@ export type DestinationSlug =
   | "new-zealand"
   | "united-kingdom"
   | "united-states"
+  | "south-korea"
   | "europe";
 
 export type EstimatorCountrySlug =
@@ -19,12 +20,13 @@ export type EstimatorCountrySlug =
   | "new-zealand"
   | "united-kingdom"
   | "united-states"
+  | "south-korea"
   | "germany"
   | "france"
   | "finland"
   | "ireland";
 
-export type CurrencyCode = "AUD" | "NZD" | "GBP" | "USD" | "EUR";
+export type CurrencyCode = "AUD" | "NZD" | "GBP" | "USD" | "KRW" | "EUR";
 
 export type AccommodationOption = "city-centre" | "outside-city-centre";
 
@@ -67,7 +69,7 @@ export interface DestinationCountry {
 }
 
 export interface DestinationConfig {
-  code: "AU" | "NZ" | "GB" | "US" | "EU";
+  code: "AU" | "NZ" | "GB" | "US" | "KR" | "EU";
   name: string;
   slug: DestinationSlug;
   regionLabel: string;
@@ -80,6 +82,8 @@ export interface DestinationConfig {
   currencies: readonly CurrencyCode[];
   countries: readonly DestinationCountry[];
   accentTone: "navy" | "royal" | "cobalt" | "slate";
+  /** Optional timely notice badge (e.g. "Registration Opens Jan 8"). */
+  notice?: string;
 }
 
 export interface ExchangeRateSnapshot {
@@ -87,6 +91,13 @@ export interface ExchangeRateSnapshot {
   ratesToNpr: Record<CurrencyCode, number>;
   retrievedAt: string; // ISO date string
   isFallback: boolean;
+}
+
+export interface DestinationStudyBaseline {
+  annualTuitionLocal: number | null;
+  travelExpensesLocal: number | null;
+  currency: CurrencyCode;
+  note: string;
 }
 
 export interface CostEstimateResult {

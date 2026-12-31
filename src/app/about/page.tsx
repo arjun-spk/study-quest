@@ -199,24 +199,34 @@ export default function AboutPage() {
               </div>
             </RevealOnScroll>
 
-            <StaggerContainer className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {CORE_VALUES.map((val) => {
+            <StaggerContainer className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+              {CORE_VALUES.map((val, idx) => {
                 const Icon = val.icon;
                 return (
                   <StaggerItem key={val.title}>
                     <AnimatedCard
                       maxTilt={5}
-                      className="group h-full rounded-2xl border border-sq-ice bg-sq-white p-6 shadow-sq-card transition-shadow hover:shadow-sq-card-hover"
+                      className="group relative flex h-full flex-col justify-between rounded-2xl bg-sq-white px-6 pb-6 pt-10 [--sq-uiverse-shadow:0_1px_2px_0_rgba(11,31,58,0.14),0_4px_14px_2px_rgba(20,93,160,0.1)] [box-shadow:var(--sq-uiverse-shadow)] transition-shadow duration-300 hover:[--sq-uiverse-shadow:0_6px_16px_0_rgba(11,31,58,0.16),0_12px_28px_4px_rgba(20,93,160,0.16)]"
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white">
-                        <Icon className="h-5 w-5" strokeWidth={1.9} />
+                      <span className="relative mx-auto -mt-17 mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-sq-ice bg-gradient-to-br from-sq-navy to-sq-royal text-sq-white shadow-[0_8px_20px_rgba(11,31,58,0.18)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                        <Icon className="h-6 w-6" strokeWidth={1.9} />
+                      </span>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-bold text-sq-navy transition-colors group-hover:text-sq-royal">
+                          {val.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-sq-navy/70">
+                          {val.description}
+                        </p>
                       </div>
-                      <h3 className="mt-5 text-lg font-bold text-sq-navy">
-                        {val.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-sq-navy/70">
-                        {val.description}
-                      </p>
+                      <div className="mt-5 flex items-center justify-between border-t border-sq-ice pt-3.5">
+                        <span className="text-[11px] font-semibold text-sq-navy/55">
+                          Study Quest
+                        </span>
+                        <span className="rounded-md bg-sq-ice px-2.5 py-0.5 font-mono text-[11px] font-bold text-sq-royal transition-colors group-hover:bg-sq-navy group-hover:text-sq-white">
+                          0{idx + 1}
+                        </span>
+                      </div>
                     </AnimatedCard>
                   </StaggerItem>
                 );

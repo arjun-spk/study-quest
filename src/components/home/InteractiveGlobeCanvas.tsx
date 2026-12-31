@@ -5,20 +5,25 @@ import { Globe2 } from "lucide-react";
 import { WORLD_LANDMASSES, type LonLat } from "@/data/worldMapPolygons";
 import { usePrefersReducedMotion } from "@/hooks/useMotionPreferences";
 
+type FlagId = "NP" | "AU" | "NZ" | "GB" | "US" | "KR" | "EU";
+
 interface GlobeHub {
+  id: FlagId;
   lat: number;
   lon: number;
   label: string;
+  subtitle: string;
   isOrigin?: boolean;
 }
 
 const DESTINATION_HUBS: readonly GlobeHub[] = [
-  { lat: 27.68, lon: 84.43, label: "Nepal", isOrigin: true },
-  { lat: -33.86, lon: 151.2, label: "Australia" },
-  { lat: -36.84, lon: 174.76, label: "New Zealand" },
-  { lat: 51.5, lon: -0.12, label: "UK" },
-  { lat: 40.71, lon: -74.0, label: "USA" },
-  { lat: 48.85, lon: 10.5, label: "Europe" },
+  { id: "NP", lat: 27.68, lon: 84.43, label: "Nepal", subtitle: "Chitwan · Origin", isOrigin: true },
+  { id: "AU", lat: -33.86, lon: 151.2, label: "Australia", subtitle: "AUD" },
+  { id: "NZ", lat: -36.84, lon: 174.76, label: "New Zealand", subtitle: "NZD" },
+  { id: "GB", lat: 51.5, lon: -0.12, label: "UK", subtitle: "GBP" },
+  { id: "US", lat: 40.71, lon: -74.0, label: "USA", subtitle: "USD" },
+  { id: "KR", lat: 37.56, lon: 126.97, label: "South Korea", subtitle: "KRW · Opens Jan 8" },
+  { id: "EU", lat: 48.85, lon: 10.5, label: "Europe", subtitle: "EUR" },
 ] as const;
 
 function projectPoint(
@@ -53,15 +58,17 @@ function traceSphericalPolygon(
   radius: number,
   cx: number,
   cy: number
-): boolean {
+): { visible: boolean; avgLat: number } {
   let frontCount = 0;
+  let latSum = 0;
   const projected = polygon.map(([lon, lat]) => {
+    latSum += Math.abs(lat);
     const p = projectPoint(lon, lat, rotY, tiltX, radius, cx, cy);
     if (p.z >= 0) frontCount++;
     return p;
   });
 
-  if (frontCount === 0) return false;
+  if (frontCount === 0) return { visible: false, avgLat: 0 };
 
   ctx.beginPath();
   projected.forEach((p, idx) => {
@@ -78,15 +85,269 @@ function traceSphericalPolygon(
     else ctx.lineTo(px, py);
   });
   ctx.closePath();
-  return true;
+  return { visible: true, avgLat: latSum / Math.max(1, polygon.length) };
+}
+
+/** Draws crisp vector country flags inside a circular medallion on the 3D globe. */
+function drawFlagMedallion(
+  ctx: CanvasRenderingContext2D,
+  id: FlagId,
+  x: number,
+  y: number,
+  r: number,
+  alpha: number
+) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  // Soft drop shadow behind medallion
+  ctx.shadowColor = "rgba(4, 14, 29, 0.55)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+
+  ctx.shadowColor = "transparent";
+  ctx.clip();
+
+  const left = x - r;
+  const top = y - r;
+  const size = r * 2;
+
+  switch (id) {
+    case "NP": {
+      // White medallion with Nepal's iconic crimson & navy double-pennant flag
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(left, top, size, size);
+
+      const px = x - r * 0.42;
+      const py = y - r * 0.58;
+      const pw = r * 0.92;
+      const ph = r * 1.16;
+
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + pw, py + ph * 0.36);
+      ctx.lineTo(px + pw * 0.42, py + ph * 0.36);
+      ctx.lineTo(px + pw, py + ph * 0.88);
+      ctx.lineTo(px, py + ph * 0.88);
+      ctx.closePath();
+      ctx.fillStyle = "#DC143C";
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, r * 0.12);
+      ctx.strokeStyle = "#003893";
+      ctx.stroke();
+
+      // Sun & moon emblem
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(px + pw * 0.28, py + ph * 0.66, r * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px + pw * 0.26, py + ph * 0.27, r * 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+
+    case "AU": {
+      // Deep royal navy + Union Jack canton + white Commonwealth & Southern Cross stars
+      ctx.fillStyle = "#012169";
+      ctx.fillRect(left, top, size, size);
+
+      // Mini Union Jack canton (top-left)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(left, top + r * 0.42, r, r * 0.22);
+      ctx.fillRect(left + r * 0.4, top, r * 0.22, r);
+      ctx.fillStyle = "#E4002B";
+      ctx.fillRect(left, top + r * 0.47, r, r * 0.12);
+      ctx.fillRect(left + r * 0.45, top, r * 0.12, r);
+
+      // Stars
+      ctx.fillStyle = "#FFFFFF";
+      const auStars = [
+        [x + r * 0.42, y - r * 0.32, r * 0.11],
+        [x + r * 0.56, y + r * 0.04, r * 0.1],
+        [x + r * 0.32, y + r * 0.34, r * 0.1],
+        [x - r * 0.36, y + r * 0.36, r * 0.14],
+      ];
+      for (const [sx, sy, sr] of auStars) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+
+    case "NZ": {
+      // Deep royal navy + Union Jack canton + Red Southern Cross stars with white outline
+      ctx.fillStyle = "#00247D";
+      ctx.fillRect(left, top, size, size);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(left, top + r * 0.42, r, r * 0.22);
+      ctx.fillRect(left + r * 0.4, top, r * 0.22, r);
+      ctx.fillStyle = "#CC142B";
+      ctx.fillRect(left, top + r * 0.47, r, r * 0.12);
+      ctx.fillRect(left + r * 0.45, top, r * 0.12, r);
+
+      const nzStars = [
+        [x + r * 0.42, y - r * 0.34],
+        [x + r * 0.58, y + r * 0.02],
+        [x + r * 0.25, y + r * 0.04],
+        [x + r * 0.4, y + r * 0.42],
+      ];
+      for (const [sx, sy] of nzStars) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#CC142B";
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * 0.085, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+
+    case "GB": {
+      // Union Jack
+      ctx.fillStyle = "#012169";
+      ctx.fillRect(left, top, size, size);
+
+      // Diagonal white saltire
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = r * 0.34;
+      ctx.beginPath();
+      ctx.moveTo(left, top);
+      ctx.lineTo(left + size, top + size);
+      ctx.moveTo(left + size, top);
+      ctx.lineTo(left, top + size);
+      ctx.stroke();
+
+      // Diagonal red saltire
+      ctx.strokeStyle = "#C8102E";
+      ctx.lineWidth = r * 0.16;
+      ctx.beginPath();
+      ctx.moveTo(left, top);
+      ctx.lineTo(left + size, top + size);
+      ctx.moveTo(left + size, top);
+      ctx.lineTo(left, top + size);
+      ctx.stroke();
+
+      // Cross of St George (white + red)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(left, y - r * 0.24, size, r * 0.48);
+      ctx.fillRect(x - r * 0.24, top, r * 0.48, size);
+      ctx.fillStyle = "#C8102E";
+      ctx.fillRect(left, y - r * 0.14, size, r * 0.28);
+      ctx.fillRect(x - r * 0.14, top, r * 0.28, size);
+      break;
+    }
+
+    case "US": {
+      // Stripes + blue canton
+      const stripeH = size / 7;
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#B22234" : "#FFFFFF";
+        ctx.fillRect(left, top + i * stripeH, size, stripeH + 0.5);
+      }
+      ctx.fillStyle = "#3C3B6E";
+      ctx.fillRect(left, top, r * 1.05, r * 1.05);
+
+      ctx.fillStyle = "#FFFFFF";
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+          ctx.beginPath();
+          ctx.arc(
+            left + r * (0.28 + col * 0.26),
+            top + r * (0.28 + row * 0.26),
+            r * 0.06,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }
+      break;
+    }
+
+    case "KR": {
+      // South Korea Taegeukgi: white field, red/blue Taegeuk circle, 4 corner trigrams
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(left, top, size, size);
+
+      // Upper red semicircle
+      ctx.fillStyle = "#CD2E3A";
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.42, Math.PI, 0, false);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lower blue semicircle
+      ctx.fillStyle = "#0047A0";
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.42, 0, Math.PI, false);
+      ctx.closePath();
+      ctx.fill();
+
+      // Four black corner trigram bars
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = Math.max(1, r * 0.14);
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.62, y - r * 0.45);
+      ctx.lineTo(x - r * 0.36, y - r * 0.66);
+      ctx.moveTo(x + r * 0.36, y - r * 0.66);
+      ctx.lineTo(x + r * 0.62, y - r * 0.45);
+      ctx.moveTo(x - r * 0.62, y + r * 0.45);
+      ctx.lineTo(x - r * 0.36, y + r * 0.66);
+      ctx.moveTo(x + r * 0.36, y + r * 0.66);
+      ctx.lineTo(x + r * 0.62, y + r * 0.45);
+      ctx.stroke();
+      break;
+    }
+
+    case "EU": {
+      // European Union royal blue + 12 gold stars ring
+      ctx.fillStyle = "#003399";
+      ctx.fillRect(left, top, size, size);
+
+      ctx.fillStyle = "#FFCC00";
+      const ringR = r * 0.56;
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * Math.PI * 2) / 12;
+        const sx = x + Math.cos(angle) * ringR;
+        const sy = y + Math.sin(angle) * ringR;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r * 0.085, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+  }
+
+  ctx.restore();
+
+  // Crisp glossy border ring around flag medallion
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.strokeStyle = id === "NP" ? "#F59E0B" : "rgba(255, 255, 255, 0.92)";
+  ctx.lineWidth = id === "NP" ? 2 : 1.5;
+  ctx.stroke();
+  ctx.restore();
 }
 
 /**
- * Full-3D Interactive Earth Globe (any-direction yaw + pitch drag with smooth inertia).
- * - Deep navy ocean sphere with specular highlight, atmospheric Fresnel rim, and terminator shadow.
- * - Real world continents rendered in Study Quest Blue & White palette.
- * - Drag in any direction (horizontal + vertical) to inspect Australia, NZ, UK, USA, Europe, and Nepal.
- * - Pauses automatically when off-screen and provides a static fallback for reduced motion.
+ * Realistic 3D Interactive Earth Globe with Country Flag Medallions.
+ * - Natural terrain-toned continents (emerald lowlands, temperate highlands, polar ice).
+ * - Deep ocean bathymetry, specular solar glint, drifting cloud wisps & atmospheric Fresnel rim.
+ * - Crisp vector country flags for Nepal (origin), Australia, New Zealand, UK, USA & Europe.
+ * - Animated light-packet pulses along great-circle routes from Nepal.
+ * - Any-direction yaw/pitch drag with inertia + hover pin inspection.
  */
 export function InteractiveGlobeCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -107,8 +368,11 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
     let isDragging = false;
     let lastX = 0;
     let lastY = 0;
+    let pointerX = -999;
+    let pointerY = -999;
     let isVisible = true;
     let pulsePhase = 0;
+    let hoveredHubId: FlagId | null = null;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -128,6 +392,11 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
     }
 
     function onPointerMove(e: PointerEvent) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+
       if (!isDragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
@@ -152,10 +421,17 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
       }
     }
 
+    function onPointerLeave() {
+      pointerX = -999;
+      pointerY = -999;
+      hoveredHubId = null;
+    }
+
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointermove", onPointerMove, { passive: true });
     canvas.addEventListener("pointerup", onPointerUp);
     canvas.addEventListener("pointercancel", onPointerUp);
+    canvas.addEventListener("pointerleave", onPointerLeave);
 
     function render() {
       if (!canvas || !ctx) return;
@@ -174,9 +450,11 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
         }
 
         if (isVisible) {
-          pulsePhase += 0.04;
+          pulsePhase += 0.032;
           if (!isDragging) {
-            rotY += 0.0028 + velY;
+            // Pause auto-spin gently while inspecting a hovered country flag
+            const autoSpin = hoveredHubId ? 0.0005 : 0.0026;
+            rotY += autoSpin + velY;
             tiltX = Math.max(-1.25, Math.min(1.25, tiltX + velX));
             velY *= 0.93;
             velX *= 0.93;
@@ -193,31 +471,31 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
           const halo = ctx.createRadialGradient(
             cx,
             cy,
-            radius * 0.82,
+            radius * 0.85,
             cx,
             cy,
-            radius * 1.24
+            radius * 1.25
           );
-          halo.addColorStop(0, "rgba(124, 192, 250, 0.34)");
-          halo.addColorStop(0.5, "rgba(30, 115, 190, 0.16)");
+          halo.addColorStop(0, "rgba(110, 190, 255, 0.36)");
+          halo.addColorStop(0.55, "rgba(30, 115, 190, 0.14)");
           halo.addColorStop(1, "rgba(11, 31, 58, 0)");
           ctx.fillStyle = halo;
           ctx.beginPath();
-          ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+          ctx.arc(cx, cy, radius * 1.25, 0, Math.PI * 2);
           ctx.fill();
 
-          // 2. Realistic Ocean Sphere with sunlit upper-left & deep night terminator
+          // 2. Realistic Deep-Ocean Sphere
           const oceanGrad = ctx.createRadialGradient(
-            cx - radius * 0.36,
-            cy - radius * 0.36,
-            radius * 0.06,
-            cx + radius * 0.15,
-            cy + radius * 0.15,
+            cx - radius * 0.38,
+            cy - radius * 0.38,
+            radius * 0.05,
+            cx + radius * 0.18,
+            cy + radius * 0.18,
             radius * 1.15
           );
-          oceanGrad.addColorStop(0, "#2A73BC");
-          oceanGrad.addColorStop(0.32, "#145DA0");
-          oceanGrad.addColorStop(0.7, "#0B2444");
+          oceanGrad.addColorStop(0, "#2476C7");
+          oceanGrad.addColorStop(0.35, "#114D8C");
+          oceanGrad.addColorStop(0.72, "#0A2549");
           oceanGrad.addColorStop(1, "#040E1D");
 
           ctx.save();
@@ -229,8 +507,8 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
           ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
           // 3. Subtle Lat / Lon Graticule
-          ctx.strokeStyle = "rgba(232, 241, 250, 0.08)";
-          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = "rgba(232, 241, 250, 0.07)";
+          ctx.lineWidth = 0.7;
 
           for (let lat = -60; lat <= 60; lat += 30) {
             ctx.beginPath();
@@ -270,9 +548,19 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
             ctx.stroke();
           }
 
-          // 4. Rendered Earth Continents with subtle 3D elevation tint
+          // 4. Natural Terrain-Colored Continents with Coastal Shelf Glow
+          const landGrad = ctx.createLinearGradient(
+            cx - radius,
+            cy - radius,
+            cx + radius,
+            cy + radius
+          );
+          landGrad.addColorStop(0, "#4F8F63");
+          landGrad.addColorStop(0.55, "#3E7A56");
+          landGrad.addColorStop(1, "#2A5844");
+
           for (const landmass of WORLD_LANDMASSES) {
-            const visible = traceSphericalPolygon(
+            const { visible: isLandVisible, avgLat } = traceSphericalPolygon(
               ctx,
               landmass,
               rotY,
@@ -281,44 +569,74 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
               cx,
               cy
             );
-            if (!visible) continue;
-            ctx.fillStyle = "rgba(202, 228, 252, 0.34)";
+            if (!isLandVisible) continue;
+
+            // Polar ice/snow tint for high-latitude landmasses
+            if (avgLat > 63) {
+              ctx.fillStyle = "rgba(226, 240, 252, 0.78)";
+            } else {
+              ctx.fillStyle = landGrad;
+            }
             ctx.fill();
-            ctx.strokeStyle = "rgba(232, 241, 250, 0.68)";
+
+            // Subtle coastal shelf highlight
+            ctx.strokeStyle =
+              avgLat > 63
+                ? "rgba(255, 255, 255, 0.6)"
+                : "rgba(138, 208, 248, 0.55)";
             ctx.lineWidth = 1.05;
             ctx.stroke();
           }
 
-          // 5. Realistic Specular Sun Glint + Terminator Limb Shadow
+          // 5. Subtle Drifting Cloud Wisps
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.lineCap = "round";
+          for (let c = 0; c < 4; c++) {
+            const cloudLon = ((c * 88 + pulsePhase * 12) % 360) - 180;
+            const cloudLat = -28 + c * 22;
+            const p1 = projectPoint(cloudLon, cloudLat, rotY, tiltX, radius, cx, cy);
+            const p2 = projectPoint(cloudLon + 24, cloudLat + 4, rotY, tiltX, radius, cx, cy);
+            if (p1.z > radius * 0.1 && p2.z > radius * 0.1) {
+              ctx.lineWidth = 5 + (c % 2) * 3;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+
+          // 6. Specular Sun Glint + Terminator Limb Shadow
           const spec = ctx.createRadialGradient(
-            cx - radius * 0.38,
-            cy - radius * 0.38,
+            cx - radius * 0.4,
+            cy - radius * 0.4,
             0,
-            cx - radius * 0.38,
-            cy - radius * 0.38,
+            cx - radius * 0.4,
+            cy - radius * 0.4,
             radius * 0.72
           );
-          spec.addColorStop(0, "rgba(255, 255, 255, 0.16)");
+          spec.addColorStop(0, "rgba(255, 255, 255, 0.2)");
           spec.addColorStop(1, "rgba(255, 255, 255, 0)");
           ctx.fillStyle = spec;
           ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
           const shadow = ctx.createRadialGradient(
-            cx - radius * 0.2,
-            cy - radius * 0.2,
+            cx - radius * 0.22,
+            cy - radius * 0.22,
             radius * 0.45,
             cx,
             cy,
             radius
           );
           shadow.addColorStop(0, "rgba(4, 14, 29, 0)");
-          shadow.addColorStop(0.76, "rgba(4, 14, 29, 0.15)");
-          shadow.addColorStop(1, "rgba(2, 8, 18, 0.68)");
+          shadow.addColorStop(0.75, "rgba(4, 14, 29, 0.18)");
+          shadow.addColorStop(1, "rgba(2, 8, 18, 0.72)");
           ctx.fillStyle = shadow;
           ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
           // Inner atmospheric rim
-          ctx.strokeStyle = "rgba(186, 224, 255, 0.35)";
+          ctx.strokeStyle = "rgba(186, 224, 255, 0.4)";
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
@@ -326,62 +644,122 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
 
           ctx.restore();
 
-          // 6. Destination Hubs & Great-Circle Arcs from Nepal
-          const origin = projectPoint(
-            DESTINATION_HUBS[0].lon,
-            DESTINATION_HUBS[0].lat,
-            rotY,
-            tiltX,
-            radius,
-            cx,
-            cy
-          );
-
-          for (const hub of DESTINATION_HUBS) {
+          // 7. Project Hubs & Detect Pointer Hover
+          const projectedHubs = DESTINATION_HUBS.map((hub) => {
             const p = projectPoint(hub.lon, hub.lat, rotY, tiltX, radius, cx, cy);
-            if (p.z < -radius * 0.05) continue;
+            return { hub, p };
+          });
 
-            const depthAlpha = Math.max(0.35, Math.min(1, (p.z + radius * 0.2) / radius));
-
-            if (!hub.isOrigin && origin.z > -radius * 0.15) {
-              ctx.strokeStyle = `rgba(232, 241, 250, ${(0.48 * depthAlpha).toFixed(2)})`;
-              ctx.lineWidth = 1.25;
-              ctx.setLineDash([4, 4]);
-              ctx.beginPath();
-              ctx.moveTo(origin.x, origin.y);
-              ctx.quadraticCurveTo(
-                (origin.x + p.x) / 2,
-                Math.min(origin.y, p.y) - 26,
-                p.x,
-                p.y
-              );
-              ctx.stroke();
-              ctx.setLineDash([]);
+          let nextHovered: FlagId | null = null;
+          if (!isDragging && pointerX >= 0 && pointerY >= 0) {
+            let bestDist = 20;
+            for (const { hub, p } of projectedHubs) {
+              if (p.z < -radius * 0.05) continue;
+              const d = Math.hypot(pointerX - p.x, pointerY - p.y);
+              if (d < bestDist) {
+                bestDist = d;
+                nextHovered = hub.id;
+              }
             }
+          }
+          hoveredHubId = nextHovered;
+
+          // 8. Great-Circle Arcs + Animated Signal Packets from Nepal
+          const originEntry = projectedHubs[0];
+          const origin = originEntry.p;
+
+          for (let i = 1; i < projectedHubs.length; i++) {
+            const { hub, p } = projectedHubs[i];
+            if (p.z < -radius * 0.05 || origin.z < -radius * 0.18) continue;
+
+            const isHighlighted = hoveredHubId === hub.id;
+            const depthAlpha = Math.max(
+              0.35,
+              Math.min(1, (p.z + radius * 0.25) / radius)
+            );
+
+            const ctrlX = (origin.x + p.x) / 2;
+            const ctrlY = Math.min(origin.y, p.y) - 28;
+
+            ctx.strokeStyle = isHighlighted
+              ? "rgba(255, 221, 112, 0.92)"
+              : `rgba(232, 241, 250, ${(0.45 * depthAlpha).toFixed(2)})`;
+            ctx.lineWidth = isHighlighted ? 2 : 1.25;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(origin.x, origin.y);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, p.x, p.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Traveling light packet along arc
+            const t = (pulsePhase * 0.28 + i * 0.21) % 1;
+            const inv = 1 - t;
+            const px = inv * inv * origin.x + 2 * inv * t * ctrlX + t * t * p.x;
+            const py = inv * inv * origin.y + 2 * inv * t * ctrlY + t * t * p.y;
+
+            ctx.fillStyle = isHighlighted ? "#FDE047" : "#93C5FD";
+            ctx.beginPath();
+            ctx.arc(px, py, isHighlighted ? 3.2 : 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 9. Depth-Sorted Country Flag Medallions + Labels
+          const visibleHubs = projectedHubs
+            .filter(({ p }) => p.z >= -radius * 0.05)
+            .sort((a, b) => a.p.z - b.p.z);
+
+          for (const { hub, p } of visibleHubs) {
+            const depthAlpha = Math.max(
+              0.42,
+              Math.min(1, (p.z + radius * 0.25) / radius)
+            );
+            const isHovered = hoveredHubId === hub.id;
+            const flagRadius = hub.isOrigin
+              ? isHovered
+                ? 11.5
+                : 10
+              : isHovered
+                ? 11
+                : 8.5;
 
             if (hub.isOrigin) {
-              const ringR = 7 + Math.sin(pulsePhase) * 2.5;
-              ctx.strokeStyle = "rgba(214, 28, 28, 0.55)";
+              const pulseR = flagRadius + 3 + Math.sin(pulsePhase * 1.4) * 2.5;
+              ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
               ctx.lineWidth = 1.5;
               ctx.beginPath();
-              ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+              ctx.arc(p.x, p.y, pulseR, 0, Math.PI * 2);
               ctx.stroke();
             }
 
-            ctx.fillStyle = hub.isOrigin ? "#D61C1C" : `rgba(255, 255, 255, ${depthAlpha.toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, hub.isOrigin ? 4.5 : 3.5, 0, Math.PI * 2);
-            ctx.fill();
+            drawFlagMedallion(ctx, hub.id, p.x, p.y, flagRadius, depthAlpha);
 
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.75 * depthAlpha).toFixed(2)})`;
-            ctx.lineWidth = 1.3;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, hub.isOrigin ? 8 : 6, 0, Math.PI * 2);
-            ctx.stroke();
+            // Crisp label next to flag
+            const labelText = isHovered
+              ? `${hub.label} · ${hub.subtitle}`
+              : hub.label;
+            ctx.font = isHovered
+              ? "700 11px Inter, sans-serif"
+              : "600 10.5px Inter, sans-serif";
 
-            ctx.font = "600 10.5px Inter, sans-serif";
-            ctx.fillStyle = `rgba(255, 255, 255, ${depthAlpha.toFixed(2)})`;
-            ctx.fillText(hub.label, p.x + 10, p.y + 3.5);
+            const lx = p.x + flagRadius + 5;
+            const ly = p.y + 3.5;
+
+            if (isHovered) {
+              const textW = ctx.measureText(labelText).width;
+              ctx.fillStyle = "rgba(11, 31, 58, 0.88)";
+              ctx.beginPath();
+              ctx.roundRect(lx - 4, p.y - 9, textW + 10, 18, 6);
+              ctx.fill();
+              ctx.strokeStyle = "rgba(147, 197, 253, 0.45)";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = isHovered
+              ? "#FFFFFF"
+              : `rgba(255, 255, 255, ${depthAlpha.toFixed(2)})`;
+            ctx.fillText(labelText, lx, ly);
           }
         }
       }
@@ -398,6 +776,7 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [prefersReduced]);
 
@@ -408,7 +787,7 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
       >
         <Globe2 className="h-16 w-16 text-sq-ice" />
         <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-sq-ice/80">
-          Global Network
+          Nepal · AU · NZ · UK · USA · Europe
         </p>
       </div>
     );
@@ -417,8 +796,9 @@ export function InteractiveGlobeCanvas({ className = "" }: { className?: string 
   return (
     <canvas
       ref={canvasRef}
-      aria-label="Interactive 3D Earth globe — drag in any direction to rotate between Nepal, Australia, New Zealand, the UK, the USA, and Europe"
-      className={`h-80 w-full max-w-[340px] cursor-grab touch-none select-none active:cursor-grabbing ${className}`}
+      data-cursor="Drag 3D"
+      aria-label="Interactive 3D Earth globe with country flags — drag in any direction to rotate between Nepal, Australia, New Zealand, the UK, the USA, and Europe"
+      className={`h-80 w-full max-w-[350px] cursor-grab touch-none select-none active:cursor-grabbing ${className}`}
     />
   );
 }

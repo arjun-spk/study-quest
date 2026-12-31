@@ -1,4 +1,9 @@
-import type { CityCostProfile, ExchangeRateSnapshot } from "@/types";
+import type {
+  CityCostProfile,
+  DestinationSlug,
+  DestinationStudyBaseline,
+  ExchangeRateSnapshot,
+} from "@/types";
 
 /**
  * Configurable Student Living Cost Baseline Data (24 Initial Cities).
@@ -258,6 +263,68 @@ export const CITY_COST_PROFILES: readonly CityCostProfile[] = [
     personalExpenses: 200,
   },
 
+  // ── South Korea (KRW) ─────────────────────────────────────────
+  {
+    id: "kr-seoul",
+    name: "Seoul",
+    countrySlug: "south-korea",
+    countryName: "South Korea",
+    regionSlug: "south-korea",
+    currency: "KRW",
+    isPlaceholderData: true,
+    accommodation: { "city-centre": 680000, "outside-city-centre": 450000 },
+    transportation: { public: 65000, personal: 220000, "walking-cycling": 15000, mixed: 110000 },
+    foodAndGroceries: 420000,
+    utilities: 110000,
+    internetAndMobile: 55000,
+    personalExpenses: 180000,
+  },
+  {
+    id: "kr-busan",
+    name: "Busan",
+    countrySlug: "south-korea",
+    countryName: "South Korea",
+    regionSlug: "south-korea",
+    currency: "KRW",
+    isPlaceholderData: true,
+    accommodation: { "city-centre": 480000, "outside-city-centre": 340000 },
+    transportation: { public: 55000, personal: 195000, "walking-cycling": 12000, mixed: 95000 },
+    foodAndGroceries: 360000,
+    utilities: 95000,
+    internetAndMobile: 50000,
+    personalExpenses: 150000,
+  },
+  {
+    id: "kr-incheon",
+    name: "Incheon",
+    countrySlug: "south-korea",
+    countryName: "South Korea",
+    regionSlug: "south-korea",
+    currency: "KRW",
+    isPlaceholderData: true,
+    accommodation: { "city-centre": 510000, "outside-city-centre": 360000 },
+    transportation: { public: 58000, personal: 205000, "walking-cycling": 12000, mixed: 98000 },
+    foodAndGroceries: 375000,
+    utilities: 98000,
+    internetAndMobile: 52000,
+    personalExpenses: 155000,
+  },
+  {
+    id: "kr-daegu",
+    name: "Daegu",
+    countrySlug: "south-korea",
+    countryName: "South Korea",
+    regionSlug: "south-korea",
+    currency: "KRW",
+    isPlaceholderData: true,
+    accommodation: { "city-centre": 420000, "outside-city-centre": 300000 },
+    transportation: { public: 50000, personal: 185000, "walking-cycling": 10000, mixed: 88000 },
+    foodAndGroceries: 330000,
+    utilities: 90000,
+    internetAndMobile: 48000,
+    personalExpenses: 140000,
+  },
+
   // ── Europe — Germany (EUR) ────────────────────────────────────
   {
     id: "de-berlin",
@@ -398,8 +465,57 @@ export const FALLBACK_EXCHANGE_RATES: ExchangeRateSnapshot = {
     NZD: 80.2,
     GBP: 171.4,
     USD: 135.8,
+    KRW: 0.098,
     EUR: 144.6,
   },
   retrievedAt: "2026-12-22T00:00:00.000Z",
   isFallback: true,
 };
+
+/**
+ * Updated Destination Study Cost & Travel Baselines.
+ * - Australia: Estimated annual tuition / study cost AUD 29,710 + Travel expenses AUD 2,000
+ * - New Zealand: Estimated annual tuition / study cost NZD 20,000 + Travel expenses NZD 2,000
+ * - Other destinations: Null (varies by institution; never invented).
+ */
+export const DESTINATION_STUDY_BASELINES: Record<
+  DestinationSlug,
+  DestinationStudyBaseline
+> = {
+  australia: {
+    annualTuitionLocal: 29710,
+    travelExpensesLocal: 2000,
+    currency: "AUD",
+    note: "Indicative annual study cost baseline (AUD 29,710) and estimated travel expenses (AUD 2,000).",
+  },
+  "new-zealand": {
+    annualTuitionLocal: 20000,
+    travelExpensesLocal: 2000,
+    currency: "NZD",
+    note: "Indicative annual study cost baseline (NZD 20,000) and estimated travel expenses (NZD 2,000).",
+  },
+  "united-kingdom": {
+    annualTuitionLocal: null,
+    travelExpensesLocal: null,
+    currency: "GBP",
+    note: "Annual tuition and travel expenses vary by UK university, course level, and intake.",
+  },
+  "united-states": {
+    annualTuitionLocal: null,
+    travelExpensesLocal: null,
+    currency: "USD",
+    note: "Annual tuition and travel expenses vary by US institution, state, and program.",
+  },
+  "south-korea": {
+    annualTuitionLocal: null,
+    travelExpensesLocal: null,
+    currency: "KRW",
+    note: "Tuition varies by university, D-4 language track vs D-2 degree, and merit scholarships. Registration opens Jan 8.",
+  },
+  europe: {
+    annualTuitionLocal: null,
+    travelExpensesLocal: null,
+    currency: "EUR",
+    note: "Annual tuition and travel expenses vary by European country, institution, and intake.",
+  },
+} as const;

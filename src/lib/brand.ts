@@ -252,6 +252,30 @@ export const DESTINATIONS: readonly DestinationConfig[] = [
     accentTone: "cobalt",
   },
   {
+    code: "KR",
+    name: "South Korea",
+    slug: "south-korea",
+    regionLabel: "South Korea",
+    isRegional: false,
+    imagePath: "/images/KR.jpeg",
+    imageAlt: "Seoul South Korea skyline and N Seoul Tower",
+    tagline: "Tech-driven campuses, scholarships & vibrant student cities",
+    summary:
+      "Explore affordable D-4 language & D-2 degree pathways across Seoul, Busan, and Daegu — with active GKS and university scholarships for Nepali students.",
+    highlights: ["Seoul", "Busan", "Incheon", "Daegu"],
+    currencies: ["KRW"],
+    countries: [
+      {
+        slug: "south-korea",
+        name: "South Korea",
+        currency: "KRW",
+        cities: ["Seoul", "Busan", "Incheon", "Daegu"],
+      },
+    ],
+    accentTone: "royal",
+    notice: "Token Reg: Jan 8–11",
+  },
+  {
     code: "EU",
     name: "Europe",
     slug: "europe",

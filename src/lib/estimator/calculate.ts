@@ -67,6 +67,7 @@ const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
   NZD: "NZ$",
   GBP: "£",
   USD: "$",
+  KRW: "₩",
   EUR: "€",
 };
 
@@ -79,6 +80,13 @@ export function formatLocalCurrency(
   currency: CurrencyCode
 ): string {
   return `${CURRENCY_SYMBOLS[currency]}${Math.round(amount).toLocaleString("en-US")}`;
+}
+
+export function formatCurrencyCodeAmount(
+  amount: number,
+  currency: CurrencyCode
+): string {
+  return `${currency} ${Math.round(amount).toLocaleString("en-US")}`;
 }
 
 export function formatNpr(amount: number): string {

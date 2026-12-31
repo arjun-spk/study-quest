@@ -15,9 +15,11 @@ import {
   Footprints,
   GitCompareArrows,
   Globe2,
+  GraduationCap,
   Home,
   Info,
   MapPin,
+  Plane,
   Printer,
   RefreshCw,
   RotateCcw,
@@ -29,10 +31,15 @@ import {
   Zap,
 } from "lucide-react";
 import { AnimatedCounter } from "@/components/motion";
-import { CITY_COST_PROFILES, FALLBACK_EXCHANGE_RATES } from "@/data/estimator";
+import {
+  CITY_COST_PROFILES,
+  DESTINATION_STUDY_BASELINES,
+  FALLBACK_EXCHANGE_RATES,
+} from "@/data/estimator";
 import { DESTINATIONS } from "@/lib/brand";
 import {
   calculateLivingCost,
+  formatCurrencyCodeAmount,
   formatLocalCurrency,
   formatNpr,
   formatRateDate,
@@ -201,6 +208,7 @@ export function LivingCostEstimator() {
   const [lifestyle, setLifestyle] = useState<LifestylePreset>("balanced");
   const [horizon, setHorizon] = useState<HorizonOption>("monthly");
   const [bufferPct, setBufferPct] = useState<number>(0);
+  const [includeStudyAndTravel, setIncludeStudyAndTravel] = useState<boolean>(true);
   const [hoveredKey, setHoveredKey] = useState<BreakdownKey | null>(null);
 
   // Side-by-side comparison state
@@ -334,6 +342,30 @@ export function LivingCostEstimator() {
     scaledMonthly.totalNpr * 12 * bufferMultiplier
   );
 
+  // Destination study cost & travel baseline (Australia & New Zealand)
+  const studyBaseline = DESTINATION_STUDY_BASELINES[regionSlug];
+  const hasStudyBaseline =
+    studyBaseline.annualTuitionLocal !== null &&
+    studyBaseline.travelExpensesLocal !== null;
+
+  const annualTuitionLocal = studyBaseline.annualTuitionLocal ?? 0;
+  const travelExpensesLocal = studyBaseline.travelExpensesLocal ?? 0;
+  const annualTuitionNpr = Math.round(
+    annualTuitionLocal * baseEstimate.exchangeRateToNpr
+  );
+  const travelExpensesNpr = Math.round(
+    travelExpensesLocal * baseEstimate.exchangeRateToNpr
+  );
+
+  const firstYearTotalLocal =
+    hasStudyBaseline && includeStudyAndTravel
+      ? annualTotalLocal + annualTuitionLocal + travelExpensesLocal
+      : annualTotalLocal;
+  const firstYearTotalNpr =
+    hasStudyBaseline && includeStudyAndTravel
+      ? annualTotalNpr + annualTuitionNpr + travelExpensesNpr
+      : annualTotalNpr;
+
   // Comparison calculation (same lifestyle, accommodation & transport options)
   const compareResult = useMemo(() => {
     const base = calculateLivingCost({
@@ -411,22 +443,30 @@ export function LivingCostEstimator() {
     setLifestyle("balanced");
     setHorizon("monthly");
     setBufferPct(0);
+    setIncludeStudyAndTravel(true);
     setCompareEnabled(false);
   }
 
   async function handleCopySummary() {
     const lines = [
-      `Study Quest — Student Living Cost Estimate (Sample Baseline)`,
+      `Study Quest — Student Cost Estimate (Indicative Baseline)`,
       `Destination: ${selectedCity.name}, ${selectedCity.countryName}`,
       `Housing: ${accommodation === "city-centre" ? "City Centre" : "Outside City Centre"}`,
       `Transport: ${TRANSPORT_OPTIONS.find((t) => t.id === transport)?.label}`,
       `Lifestyle: ${activeLifestyle.label}`,
       `Contingency Buffer: ${bufferPct}%`,
       `Horizon: ${activeHorizon.label}`,
-      `Total (${activeHorizon.label}): ${formatLocalCurrency(horizonTotalLocal, selectedCity.currency)} (${formatNpr(horizonTotalNpr)})`,
-      `Total (Annual): ${formatLocalCurrency(annualTotalLocal, selectedCity.currency)} (${formatNpr(annualTotalNpr)})`,
+      `Living Total (${activeHorizon.label}): ${formatLocalCurrency(horizonTotalLocal, selectedCity.currency)} (${formatNpr(horizonTotalNpr)})`,
+      `Annual Living (12m): ${formatLocalCurrency(annualTotalLocal, selectedCity.currency)} (${formatNpr(annualTotalNpr)})`,
+      ...(hasStudyBaseline && includeStudyAndTravel
+        ? [
+            `Annual Tuition / Study Cost: ${formatCurrencyCodeAmount(annualTuitionLocal, selectedCity.currency)} (${formatNpr(annualTuitionNpr)})`,
+            `Estimated Travel Expenses: ${formatCurrencyCodeAmount(travelExpensesLocal, selectedCity.currency)} (${formatNpr(travelExpensesNpr)})`,
+            `Estimated First-Year Total (Living + Tuition + Travel): ${formatCurrencyCodeAmount(firstYearTotalLocal, selectedCity.currency)} (${formatNpr(firstYearTotalNpr)})`,
+          ]
+        : []),
       `Exchange Rate: 1 ${selectedCity.currency} = ${baseEstimate.exchangeRateToNpr} NPR (${baseEstimate.isFallbackRate ? "Cached Fallback" : "Live"}, ${formatRateDate(baseEstimate.rateRetrievedAt)})`,
-      `Note: Estimated figures for planning and comparison only.`,
+      `Note: Estimated figures for planning and comparison only and may change.`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -465,29 +505,52 @@ export function LivingCostEstimator() {
                 <Globe2 className="h-3.5 w-3.5" />
                 1. Study Destination
               </label>
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {DESTINATIONS.map((dest) => {
                   const active = regionSlug === dest.slug;
+                  const baseline = DESTINATION_STUDY_BASELINES[dest.slug];
                   return (
                     <button
                       key={dest.slug}
                       type="button"
                       aria-pressed={active}
                       onClick={() => handleRegionSelect(dest.slug)}
-                      className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition-all ${
+                      className={`group flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all ${
                         active
-                          ? "border-sq-navy bg-sq-navy text-sq-white shadow-sm"
-                          : "border-sq-ice bg-sq-mist text-sq-navy hover:border-sq-royal/40 hover:bg-sq-ice/70"
-                      }`}
+                          ? "border-sq-navy bg-sq-navy text-sq-white shadow-md ring-2 ring-sq-royal/20"
+                          : "border-sq-ice bg-sq-mist/80 text-sq-navy hover:border-sq-royal/40 hover:bg-sq-ice/70"
+                      } ${dest.slug === "europe" ? "sm:col-span-2" : ""}`}
                     >
-                      <span className="truncate">{dest.name}</span>
-                      <span
-                        className={`ml-1.5 font-mono text-[10px] ${
-                          active ? "text-sq-ice" : "text-sq-royal"
-                        }`}
-                      >
-                        {dest.code}
-                      </span>
+                      <div className="flex w-full items-center justify-between gap-2">
+                        <span className="truncate text-sm font-bold">
+                          {dest.name}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${
+                            active
+                              ? "bg-sq-white/15 text-sq-ice"
+                              : "bg-sq-white text-sq-royal ring-1 ring-sq-ice"
+                          }`}
+                        >
+                          {dest.currencies.join("/")}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]">
+                        <span className={active ? "text-sq-ice/80" : "text-sq-navy/60"}>
+                          {dest.isRegional
+                            ? "4 Countries · 8 Cities"
+                            : `${dest.countries[0].cities.length} Cities`}
+                        </span>
+                        {baseline.annualTuitionLocal !== null && (
+                          <span
+                            className={`font-mono text-[10px] font-semibold ${
+                              active ? "text-[#9AC7F2]" : "text-sq-royal"
+                            }`}
+                          >
+                            Tuition: {formatCurrencyCodeAmount(baseline.annualTuitionLocal, baseline.currency)}
+                          </span>
+                        )}
+                      </div>
                     </button>
                   );
                 })}
@@ -711,6 +774,54 @@ export function LivingCostEstimator() {
               </p>
             </div>
 
+            {/* 7. Annual Tuition & Travel Expenses Baseline (when available) */}
+            <div className="border-t border-sq-ice pt-5">
+              {hasStudyBaseline ? (
+                <div className="rounded-2xl border border-sq-royal/20 bg-sq-mist p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-sq-royal">
+                      <GraduationCap className="h-4 w-4" />
+                      Tuition &amp; Travel Baseline
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={includeStudyAndTravel}
+                      onClick={() => setIncludeStudyAndTravel((v) => !v)}
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                        includeStudyAndTravel
+                          ? "bg-sq-royal text-sq-white"
+                          : "bg-sq-white text-sq-navy/70 ring-1 ring-sq-ice"
+                      }`}
+                    >
+                      {includeStudyAndTravel ? "Included" : "Living Only"}
+                    </button>
+                  </div>
+                  <div className="mt-3 space-y-1.5 text-xs text-sq-navy/80">
+                    <div className="flex items-center justify-between">
+                      <span>Annual Tuition / Study Cost</span>
+                      <span className="font-mono font-bold text-sq-navy">
+                        {formatCurrencyCodeAmount(annualTuitionLocal, selectedCity.currency)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Estimated Travel Expenses</span>
+                      <span className="font-mono font-bold text-sq-navy">
+                        {formatCurrencyCodeAmount(travelExpensesLocal, selectedCity.currency)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-sq-ice bg-sq-mist/70 p-3.5 text-xs text-sq-navy/70">
+                  <span className="font-semibold text-sq-navy">
+                    Tuition &amp; Travel:
+                  </span>{" "}
+                  {studyBaseline.note}
+                </div>
+              )}
+            </div>
+
             {/* Compare Toggle */}
             <div className="border-t border-sq-ice pt-5">
               <button
@@ -738,7 +849,7 @@ export function LivingCostEstimator() {
         {/* RIGHT — Results & Breakdown Panel */}
         <div className="space-y-6 lg:col-span-7">
           {/* Summary Hero Card */}
-          <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1F3A] via-[#12427A] to-[#145DA0] p-6 text-sq-white shadow-2xl sm:p-8">
+          <div className="overflow-hidden rounded-3xl border border-sq-royal/15 bg-gradient-to-br from-[#071529] via-[#0F3666] to-[#145DA0] p-6 text-sq-white shadow-[0_24px_60px_rgba(11,31,58,0.22)] sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-sq-white/15 pb-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sq-ice/75">
@@ -841,47 +952,121 @@ export function LivingCostEstimator() {
             </div>
 
             {/* Dual-Currency Headline Totals */}
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-sq-white/15 bg-sq-white/8 p-5 backdrop-blur-xs">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sq-ice/75">
-                  {activeHorizon.label} Estimate
-                </p>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-sq-white sm:text-4xl">
-                  <AnimatedCounter
-                    value={horizonTotalLocal}
-                    prefix={localSymbol}
-                    duration={0.45}
-                  />
-                </p>
-                <p className="mt-1.5 font-mono text-sm font-semibold text-[#9AC7F2]">
-                  <AnimatedCounter
-                    value={horizonTotalNpr}
-                    prefix="NPR "
-                    duration={0.45}
-                  />
-                </p>
-              </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`${selectedCity.id}-${includeStudyAndTravel}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.25, ease: MOTION_EASE.outExpo }}
+                className="mt-5 space-y-4"
+              >
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-sq-white/15 bg-sq-white/8 p-5 backdrop-blur-xs">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-sq-ice/75">
+                      {activeHorizon.label} Living Cost
+                    </p>
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-sq-white sm:text-4xl">
+                      <AnimatedCounter
+                        value={horizonTotalLocal}
+                        prefix={localSymbol}
+                        duration={0.45}
+                      />
+                    </p>
+                    <p className="mt-1.5 font-mono text-sm font-semibold text-[#9AC7F2]">
+                      <AnimatedCounter
+                        value={horizonTotalNpr}
+                        prefix="NPR "
+                        duration={0.45}
+                      />
+                    </p>
+                  </div>
 
-              <div className="rounded-2xl border border-sq-white/15 bg-sq-white/8 p-5 backdrop-blur-xs">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sq-ice/75">
-                  Full Year (12 Months)
-                </p>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-sq-white sm:text-4xl">
-                  <AnimatedCounter
-                    value={annualTotalLocal}
-                    prefix={localSymbol}
-                    duration={0.45}
-                  />
-                </p>
-                <p className="mt-1.5 font-mono text-sm font-semibold text-[#9AC7F2]">
-                  <AnimatedCounter
-                    value={annualTotalNpr}
-                    prefix="NPR "
-                    duration={0.45}
-                  />
-                </p>
-              </div>
-            </div>
+                  <div className="rounded-2xl border border-sq-white/15 bg-sq-white/8 p-5 backdrop-blur-xs">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-sq-ice/75">
+                      Annual Living (12 Months)
+                    </p>
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-sq-white sm:text-4xl">
+                      <AnimatedCounter
+                        value={annualTotalLocal}
+                        prefix={localSymbol}
+                        duration={0.45}
+                      />
+                    </p>
+                    <p className="mt-1.5 font-mono text-sm font-semibold text-[#9AC7F2]">
+                      <AnimatedCounter
+                        value={annualTotalNpr}
+                        prefix="NPR "
+                        duration={0.45}
+                      />
+                    </p>
+                  </div>
+                </div>
+
+                {/* Annual Tuition / Study Cost + Travel + First-Year Total */}
+                {hasStudyBaseline && includeStudyAndTravel && (
+                  <div className="rounded-2xl border border-sq-white/20 bg-sq-white/12 p-5 backdrop-blur-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sq-white/15 pb-3">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-sq-ice">
+                        <GraduationCap className="h-4 w-4 text-[#8CC3F5]" />
+                        First-Year Study, Travel &amp; Living Summary
+                      </span>
+                      <span className="rounded-full bg-sq-white/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sq-white">
+                        {selectedCity.currency} → NPR
+                      </span>
+                    </div>
+
+                    <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                      <div>
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sq-ice/75">
+                          <GraduationCap className="h-3.5 w-3.5 text-[#8CC3F5]" />
+                          Annual Tuition / Study
+                        </p>
+                        <p className="mt-1 font-mono text-lg font-bold text-sq-white">
+                          {formatCurrencyCodeAmount(annualTuitionLocal, selectedCity.currency)}
+                        </p>
+                        <p className="font-mono text-xs text-[#9AC7F2]">
+                          {formatNpr(annualTuitionNpr)}
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sq-ice/75">
+                          <Plane className="h-3.5 w-3.5 text-[#8CC3F5]" />
+                          Travel Expenses
+                        </p>
+                        <p className="mt-1 font-mono text-lg font-bold text-sq-white">
+                          {formatCurrencyCodeAmount(travelExpensesLocal, selectedCity.currency)}
+                        </p>
+                        <p className="font-mono text-xs text-[#9AC7F2]">
+                          {formatNpr(travelExpensesNpr)}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-sq-white/20 bg-sq-navy/55 p-3">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#9AC7F2]">
+                          Est. First-Year Total
+                        </p>
+                        <p className="mt-1 font-mono text-xl font-extrabold text-sq-white">
+                          <AnimatedCounter
+                            value={firstYearTotalLocal}
+                            prefix={localSymbol}
+                            duration={0.45}
+                          />
+                        </p>
+                        <p className="font-mono text-xs font-semibold text-[#9AC7F2]">
+                          <AnimatedCounter
+                            value={firstYearTotalNpr}
+                            prefix="NPR "
+                            duration={0.45}
+                          />
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
             {ratesError && (
               <p className="mt-4 rounded-xl bg-amber-400/15 px-3.5 py-2 text-xs text-amber-100">
@@ -985,9 +1170,10 @@ export function LivingCostEstimator() {
                 </p>
                 <p className="mt-1">
                   All figures displayed are{" "}
-                  <strong>estimated living costs</strong> for planning and
-                  comparison only. Actual expenses vary by personal lifestyle,
-                  neighbourhood, season, and exchange rate changes.
+                  <strong>indicative cost estimates</strong> for planning and
+                  comparison only and may change. Actual expenses vary by
+                  institution, course, personal lifestyle, neighbourhood,
+                  season, travel bookings, and exchange rate fluctuations.
                 </p>
               </div>
             </div>

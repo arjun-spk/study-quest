@@ -7,6 +7,29 @@ export interface CityGuideCard {
   note: string;
 }
 
+export type CrestMotif =
+  | "shield"
+  | "laurel"
+  | "pillars"
+  | "crown"
+  | "compass"
+  | "star";
+
+export interface UniversityProfile {
+  id: string;
+  name: string;
+  shortCode: string;
+  city: string;
+  country?: string;
+  founded: string;
+  focus: string;
+  campus?: string;
+  category?: "Affordable" | "Popular" | "College" | "Institute" | "Pathway" | "Language + Degree" | "National";
+  primaryColor: string;
+  accentColor: string;
+  motif: CrestMotif;
+}
+
 export interface EuropeanCountryGuide {
   name: string;
   currency: CurrencyCode;
@@ -17,7 +40,7 @@ export interface EuropeanCountryGuide {
 
 export interface DestinationGuide {
   slug: DestinationSlug;
-  code: "AU" | "NZ" | "GB" | "US" | "EU";
+  code: "AU" | "NZ" | "GB" | "US" | "KR" | "EU";
   name: string;
   regionLabel: string;
   currencyLabel: string;
@@ -26,6 +49,7 @@ export interface DestinationGuide {
   heroTitle: string;
   heroSubtitle: string;
   overview: string;
+  notice?: string;
   quickFacts: readonly {
     label: string;
     value: string;
@@ -62,7 +86,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       { label: "Common Intakes", value: "February & July (plus select November)" },
       { label: "Qualification Levels", value: "Vocational, Bachelor's, Master's & Research" },
       { label: "Instruction Language", value: "English" },
-      { label: "Estimator Currency", value: "Australian Dollar (AUD → NPR)" },
+      { label: "Estimator Currency", value: "Australian Dollar (AUD â†’ NPR)" },
     ],
     studyHighlights: [
       {
@@ -78,7 +102,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       {
         title: "City-Level Budget Planning",
         detail:
-          "Living expenses vary noticeably between inner-city areas and outer suburbs — compare options in our Student Living Cost Estimator.",
+          "Living expenses vary noticeably between inner-city areas and outer suburbs â€” compare options in our Student Living Cost Estimator.",
       },
       {
         title: "Connected Transport Networks",
@@ -88,7 +112,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
     ],
     guidanceNotes: [
       "Compare living preferences between larger metros (Sydney, Melbourne) and mid-sized capitals (Brisbane, Perth).",
-      "Review accommodation location options — City Centre vs. Outside City Centre — before budgeting monthly costs.",
+      "Review accommodation location options â€” City Centre vs. Outside City Centre â€” before budgeting monthly costs.",
       "Prepare academic transcripts, English proficiency records, and your preferred intake timeline before consultation.",
       "Compare monthly and annual estimates in AUD and NPR using the Student Living Cost Estimator.",
     ],
@@ -133,7 +157,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       { label: "Common Intakes", value: "February & July" },
       { label: "Qualification Levels", value: "Diplomas, Bachelor's, Master's & PhD" },
       { label: "Instruction Language", value: "English" },
-      { label: "Estimator Currency", value: "New Zealand Dollar (NZD → NPR)" },
+      { label: "Estimator Currency", value: "New Zealand Dollar (NZD â†’ NPR)" },
     ],
     studyHighlights: [
       {
@@ -202,9 +226,9 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "The United Kingdom is home to centuries-old academic traditions alongside modern, industry-aligned programs. Focused course durations and strong international recognition make UK cities a compelling option for students planning both undergraduate and postgraduate studies.",
     quickFacts: [
       { label: "Common Intakes", value: "September (Primary) & January" },
-      { label: "Degree Structure", value: "Focused 3-yr Bachelor's · 1-yr Master's (typical)" },
+      { label: "Degree Structure", value: "Focused 3-yr Bachelor's Â· 1-yr Master's (typical)" },
       { label: "Instruction Language", value: "English" },
-      { label: "Estimator Currency", value: "British Pound (GBP → NPR)" },
+      { label: "Estimator Currency", value: "British Pound (GBP â†’ NPR)" },
     ],
     studyHighlights: [
       {
@@ -273,9 +297,9 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "The United States offers one of the widest selections of higher education institutions in the world, from major research universities to specialized colleges. Academic flexibility allows students to explore interdisciplinary courses while preparing for global career paths.",
     quickFacts: [
       { label: "Common Intakes", value: "Fall (August/September) & Spring (January)" },
-      { label: "Degree Structure", value: "Flexible 4-yr Bachelor's · 2-yr Master's (typical)" },
+      { label: "Degree Structure", value: "Flexible 4-yr Bachelor's Â· 2-yr Master's (typical)" },
       { label: "Instruction Language", value: "English" },
-      { label: "Estimator Currency", value: "US Dollar (USD → NPR)" },
+      { label: "Estimator Currency", value: "US Dollar (USD â†’ NPR)" },
     ],
     studyHighlights: [
       {
@@ -301,7 +325,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
     ],
     guidanceNotes: [
       "Understand how housing, utilities, and transportation needs vary significantly by US city.",
-      "Review intake timelines early — major US intakes often require advance preparation.",
+      "Review intake timelines early â€” major US intakes often require advance preparation.",
       "Bring your academic history and program preferences to discuss suitable options with Study Quest.",
       "Compare monthly and annual USD and NPR estimates using the Student Living Cost Estimator.",
     ],
@@ -329,6 +353,78 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
     ],
   },
 
+  "south-korea": {
+    slug: "south-korea",
+    code: "KR",
+    name: "South Korea",
+    regionLabel: "South Korea",
+    currencyLabel: "KRW (South Korean Won)",
+    imagePath: "/images/KR.jpeg",
+    imageAlt: "Seoul South Korea skyline and N Seoul Tower",
+    heroTitle: "Study in South Korea",
+    heroSubtitle:
+      "Affordable D-4 language & D-2 degree pathways across Seoul, Busan, Incheon, and Daegu â€” with active scholarships and global career opportunities.",
+    notice: "Registration Opens January 8",
+    overview:
+      "South Korea has become one of the fastest-growing destinations for Nepali students thanks to globally respected STEM & business degrees, structured Korean language institutes (D-4 visa), regular bachelor's and master's tracks (D-2 visa), and generous merit scholarships including the Global Korea Scholarship (GKS).",
+    quickFacts: [
+      { label: "Registration Notice", value: "Opens January 8 (Next Intake)" },
+      { label: "Visa Pathways", value: "D-4 (Language) & D-2 (Degree)" },
+      { label: "Common Intakes", value: "March & September (+ quarterly D-4)" },
+      { label: "Estimator Currency", value: "South Korean Won (KRW â†’ NPR)" },
+    ],
+    studyHighlights: [
+      {
+        title: "D-4 Language & D-2 Degree Tracks",
+        detail:
+          "Start directly in an English- or Korean-taught degree (D-2) or build fluency first at a university-affiliated language institute (D-4).",
+      },
+      {
+        title: "Scholarships & GKS Pathways",
+        detail:
+          "Many universities offer 30%â€“100% tuition waivers based on GPA, IELTS, or TOPIK levels alongside the fully funded GKS program.",
+      },
+      {
+        title: "Seoul & Regional City Choices",
+        detail:
+          "Compare bustling Seoul campuses with lower-cost, welcoming port and regional hubs like Busan, Incheon, and Daegu.",
+      },
+      {
+        title: "Part-Time Work Rights",
+        detail:
+          "Eligible D-2 degree students can work part-time during semesters and full-time during official vacations subject to immigration approval.",
+      },
+    ],
+    guidanceNotes: [
+      "Notice: Registration for our upcoming South Korea intake opens on January 8 â€” prepare transcripts and passport early.",
+      "Compare D-4 language pathway timelines versus direct D-2 degree admission requirements (IELTS or TOPIK Level 3+).",
+      "Prepare standard financial documentation and bank balance certificates required by Korean universities and the Embassy.",
+      "Compare monthly and annual living costs in Seoul, Busan, Incheon, and Daegu using KRW â†’ NPR in the Cost Estimator.",
+    ],
+    cities: [
+      {
+        name: "Seoul",
+        currency: "KRW",
+        note: "Capital metropolis hosting major private universities, language institutes, and strong part-time job access.",
+      },
+      {
+        name: "Busan",
+        currency: "KRW",
+        note: "Coastal second-largest city with lower living costs, strong engineering/marine programs, and regional perks.",
+      },
+      {
+        name: "Incheon",
+        currency: "KRW",
+        note: "International airport hub bordering Seoul with modern campuses and growing global business zones.",
+      },
+      {
+        name: "Daegu",
+        currency: "KRW",
+        note: "Affordable southern student city with welcoming campuses and lower accommodation expenses.",
+      },
+    ],
+  },
+
   europe: {
     slug: "europe",
     code: "EU",
@@ -339,14 +435,14 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
     imageAlt: "European study destinations architecture",
     heroTitle: "Study in Europe",
     heroSubtitle:
-      "A regional study destination spanning Germany, France, Finland, and Ireland — with country-by-country city planning.",
+      "A regional study destination spanning Germany, France, Finland, and Ireland â€” with country-by-country city planning.",
     overview:
-      "Europe is treated as a regional destination on Study Quest so students can compare multiple countries side by side before selecting a city. Our initial European lineup covers four distinct countries — Germany, France, Finland, and Ireland — each supporting its own currency configuration and city choices in the upcoming Cost Estimator.",
+      "Europe is treated as a regional destination on Study Quest so students can compare multiple countries side by side before selecting a city. Our initial European lineup covers four distinct countries â€” Germany, France, Finland, and Ireland â€” each supporting its own currency configuration and city choices in the upcoming Cost Estimator.",
     quickFacts: [
       { label: "Common Intakes", value: "September/October (Autumn) & Winter/Spring" },
       { label: "Regional Coverage", value: "Germany, France, Finland & Ireland" },
       { label: "Instruction Language", value: "English-taught programs & local languages" },
-      { label: "Estimator Currency", value: "Country-level EUR → NPR" },
+      { label: "Estimator Currency", value: "Country-level EUR â†’ NPR" },
     ],
     studyHighlights: [
       {
@@ -374,7 +470,7 @@ export const DESTINATION_GUIDES: Record<DestinationSlug, DestinationGuide> = {
       "First select your preferred European country, then compare specific cities inside that country.",
       "Review local language considerations, climate, and student housing structures for each country.",
       "Bring your academic background to your consultation so our team can help narrow down the right country.",
-      "Compare Country → City EUR and NPR calculations in the Student Living Cost Estimator.",
+      "Compare Country â†’ City EUR and NPR calculations in the Student Living Cost Estimator.",
     ],
     cities: [
       { name: "Berlin", country: "Germany", currency: "EUR", note: "Vibrant creative and tech capital with international student appeal." },
@@ -428,5 +524,8 @@ export const DESTINATION_GUIDE_LIST: readonly DestinationGuide[] = [
   DESTINATION_GUIDES["new-zealand"],
   DESTINATION_GUIDES["united-kingdom"],
   DESTINATION_GUIDES["united-states"],
+  DESTINATION_GUIDES["south-korea"],
   DESTINATION_GUIDES.europe,
-] as const;
+ ] as const;
+
+export { DESTINATION_UNIVERSITIES } from "@/data/universities";

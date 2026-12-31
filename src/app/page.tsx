@@ -16,7 +16,10 @@ import {
 import { Footer, Navbar } from "@/components/layout";
 import {
   AnimatedBackground,
+  AnimatedCard,
+  GsapScrollReveal,
   RevealOnScroll,
+  WinterNewYearOverlay,
 } from "@/components/motion";
 import { DestinationExplorer } from "@/components/home/DestinationExplorer";
 import { EstimatorPreview } from "@/components/home/EstimatorPreview";
@@ -69,8 +72,32 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-sq-white text-sq-navy">
+      {/* Winter & New Year Snowfall + Gliding Santa (Landing Page Only) */}
+      <WinterNewYearOverlay />
+
       {/* Clean White Sticky Navbar with Official Study Quest Logo */}
       <Navbar />
+
+      {/* Crisp South Korea Embassy Token Registration Notice Bar */}
+      <div className="border-b border-amber-300/60 bg-gradient-to-r from-[#071529] via-[#12427A] to-[#071529] px-4 py-2 text-center text-xs font-medium text-sq-white">
+        <Link
+          href="/destinations/south-korea"
+          className="inline-flex flex-wrap items-center justify-center gap-2 transition-opacity hover:opacity-90"
+        >
+          <span className="rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sq-navy">
+            Korea Update
+          </span>
+          <span>
+            Embassy Token Registration (Random Selection) opens{" "}
+            <strong className="font-bold text-[#FDE047]">Jan 8–11, 2027</strong>{" "}
+            for D-2 &amp; D-4 document verification.
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-[#9AC7F2] underline underline-offset-2">
+            View details
+            <ArrowRight className="h-3 w-3" />
+          </span>
+        </Link>
+      </div>
 
       <main id="main-content" className="flex-1">
         {/* SECTION 1 — High-Contrast Deep Navy Cinematic Hero */}
@@ -136,14 +163,14 @@ export default function HomePage() {
                   <div className="mt-9 flex flex-wrap items-center gap-4">
                     <Link
                       href="/destinations"
-                      className="group inline-flex items-center gap-2.5 rounded-xl bg-sq-white px-7 py-3.5 text-sm font-bold text-sq-navy shadow-[0_10px_30px_rgba(255,255,255,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-sq-ice hover:shadow-[0_14px_34px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.98]"
+                      className="sq-sheen-hover group inline-flex items-center gap-2.5 rounded-xl bg-sq-white px-7 py-3.5 text-sm font-bold text-sq-navy shadow-[0_10px_30px_rgba(255,255,255,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-sq-ice hover:shadow-[0_14px_34px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.98]"
                     >
                       Explore Destinations
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/book-appointment"
-                      className="group inline-flex items-center gap-2.5 rounded-xl border border-sq-white/25 bg-sq-white/10 px-7 py-3.5 text-sm font-semibold text-sq-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sq-white/50 hover:bg-sq-white/18 active:translate-y-0 active:scale-[0.98]"
+                      className="sq-sheen-hover group inline-flex items-center gap-2.5 rounded-xl border border-sq-white/25 bg-sq-white/10 px-7 py-3.5 text-sm font-semibold text-sq-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-sq-white/50 hover:bg-sq-white/18 active:translate-y-0 active:scale-[0.98]"
                     >
                       Book a Consultation
                       <ArrowUpRight className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -279,11 +306,11 @@ export default function HomePage() {
                     const Icon = SERVICE_ICONS[service.icon];
                     return (
                       <RevealOnScroll key={service.id} variant="up" delay={idx * 0.04}>
-                        <article className="group flex items-start gap-5 py-6 transition-colors hover:bg-sq-white/70 sm:px-4 sm:rounded-xl">
-                          <span className="mt-0.5 hidden font-mono text-xs font-bold text-sq-royal/55 sm:block">
+                        <article className="group relative flex items-start gap-5 py-6 transition-all duration-300 hover:bg-sq-white hover:shadow-sq-card sm:rounded-2xl sm:px-5">
+                          <span className="mt-0.5 hidden font-mono text-xs font-bold text-sq-royal/55 transition-colors group-hover:text-sq-royal sm:block">
                             0{idx + 1}
                           </span>
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-105 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white group-hover:shadow-md">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sq-ice via-sq-white to-sq-mist text-sq-royal shadow-xs ring-1 ring-sq-royal/15 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:from-sq-royal group-hover:to-sq-cobalt group-hover:text-sq-white group-hover:shadow-md">
                             <Icon className="h-5 w-5" strokeWidth={1.9} />
                           </div>
                           <div className="flex-1">
@@ -310,9 +337,9 @@ export default function HomePage() {
         {/* SECTION 4 — High-Contrast Student Living Cost Estimator Preview */}
         <section className="bg-sq-white py-20 sm:py-26">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <RevealOnScroll variant="up">
+            <GsapScrollReveal yOffset={24}>
               <EstimatorPreview />
-            </RevealOnScroll>
+            </GsapScrollReveal>
           </div>
         </section>
 
@@ -371,90 +398,139 @@ export default function HomePage() {
               </div>
             </RevealOnScroll>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-12">
-              {/* Featured Large Frame */}
-              <RevealOnScroll variant="scale" className="lg:col-span-6">
-                <Link
-                  href="/gallery"
-                  className="group relative block h-full min-h-[340px] overflow-hidden rounded-[1.5rem] border border-sq-ice shadow-sq-card transition-shadow duration-300 hover:shadow-sq-card-hover lg:min-h-[420px]"
-                >
-                  <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
-                    <GalleryArtwork item={featuredGallery} />
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-sq-navy/90 via-sq-navy/45 to-transparent"
-                  />
-                  <span className="absolute left-5 top-5 rounded-full bg-sq-white/95 px-3 py-1 text-[11px] font-semibold text-sq-royal">
-                    {featuredGallery.category}
-                  </span>
-                  <div className="absolute inset-x-6 bottom-6 text-sq-white">
-                    <h3 className="text-xl font-bold sm:text-2xl">
-                      {featuredGallery.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-sq-ice/80">
-                      {featuredGallery.dateLabel}
-                    </p>
-                  </div>
-                </Link>
-              </RevealOnScroll>
-
-              {/* Supporting Collage Frames */}
-              <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
-                {supportingGallery.map((item, idx) => (
-                  <RevealOnScroll
-                    key={item.id}
-                    variant="up"
-                    delay={0.06 * (idx + 1)}
-                    className={idx === 2 ? "sm:col-span-2" : ""}
+            <GsapScrollReveal yOffset={26}>
+              <div className="mt-10 grid gap-5 lg:grid-cols-12">
+                {/* Featured Large Frame */}
+                <RevealOnScroll variant="scale" className="lg:col-span-6">
+                  <AnimatedCard
+                    maxTilt={3.5}
+                    cursorLabel="View"
+                    className="h-full rounded-[1.5rem]"
                   >
                     <Link
                       href="/gallery"
-                      className="group relative block h-50 overflow-hidden rounded-[1.5rem] border border-sq-ice shadow-sq-card transition-shadow duration-300 hover:shadow-sq-card-hover lg:h-[200px]"
+                      className="group relative block h-full min-h-[340px] overflow-hidden rounded-[1.5rem] border border-sq-ice shadow-sq-card transition-shadow duration-300 hover:shadow-sq-card-hover lg:min-h-[420px]"
                     >
                       <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
-                        <GalleryArtwork item={item} />
+                        <GalleryArtwork item={featuredGallery} />
                       </div>
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sq-navy/85 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-sq-navy/90 via-sq-navy/45 to-transparent"
                       />
-                      <span className="absolute left-4 top-4 rounded-full bg-sq-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-sq-royal">
-                        {item.category}
+                      <span className="absolute left-5 top-5 rounded-full bg-sq-white/95 px-3 py-1 text-[11px] font-semibold text-sq-royal">
+                        {featuredGallery.category}
                       </span>
-                      <div className="absolute inset-x-4 bottom-4 text-sq-white">
-                        <h3 className="text-sm font-bold sm:text-base">
-                          {item.title}
+                      <div className="absolute inset-x-6 bottom-6 text-sq-white">
+                        <h3 className="text-xl font-bold sm:text-2xl">
+                          {featuredGallery.title}
                         </h3>
+                        <p className="mt-1 text-xs text-sq-ice/80">
+                          {featuredGallery.dateLabel}
+                        </p>
                       </div>
                     </Link>
-                  </RevealOnScroll>
-                ))}
+                  </AnimatedCard>
+                </RevealOnScroll>
+
+                {/* Supporting Collage Frames */}
+                <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
+                  {supportingGallery.map((item, idx) => (
+                    <RevealOnScroll
+                      key={item.id}
+                      variant="up"
+                      delay={0.06 * (idx + 1)}
+                      className={idx === 2 ? "sm:col-span-2" : ""}
+                    >
+                      <AnimatedCard
+                        maxTilt={4}
+                        cursorLabel="View"
+                        className="rounded-[1.5rem]"
+                      >
+                        <Link
+                          href="/gallery"
+                          className="group relative block h-50 overflow-hidden rounded-[1.5rem] border border-sq-ice shadow-sq-card transition-shadow duration-300 hover:shadow-sq-card-hover lg:h-[200px]"
+                        >
+                          <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
+                            <GalleryArtwork item={item} />
+                          </div>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sq-navy/85 to-transparent"
+                          />
+                          <span className="absolute left-4 top-4 rounded-full bg-sq-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-sq-royal">
+                            {item.category}
+                          </span>
+                          <div className="absolute inset-x-4 bottom-4 text-sq-white">
+                            <h3 className="text-sm font-bold sm:text-base">
+                              {item.title}
+                            </h3>
+                          </div>
+                        </Link>
+                      </AnimatedCard>
+                    </RevealOnScroll>
+                  ))}
+                </div>
               </div>
-            </div>
+            </GsapScrollReveal>
           </div>
         </section>
 
-        {/* SECTION 7 — Final Consultation CTA */}
+        {/* SECTION 7 — Study Quest Chitwan Nepal & Final Consultation CTA */}
         <section className="bg-sq-white pb-20 sm:pb-26">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <RevealOnScroll variant="scale">
+            <GsapScrollReveal yOffset={20}>
               <AnimatedBackground
                 variant="navy"
                 className="rounded-[2rem] px-6 py-16 text-center text-sq-white shadow-2xl sm:px-14 sm:py-20"
               >
-                <div className="relative mx-auto max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sq-ice/80">
-                    Visit or Enquire Online
+                <div className="relative mx-auto max-w-3xl">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-sq-white/15 bg-sq-white/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sq-ice/90">
+                    <MapPin className="h-3.5 w-3.5 text-[#8CC3F5]" />
+                    Study Quest · Chitwan, Nepal
                   </p>
-                  <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+                  <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
                     Ready to Plan Your International Study Journey?
                   </h2>
-                  <p className="mt-4 text-base leading-relaxed text-sq-white/80">
-                    Visit our Chitwan office or submit an online enquiry with
-                    your preferred destination and consultation time. Submitting
-                    an enquiry does not automatically confirm an appointment.
+                  <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-sq-white/80">
+                    Visit our Chitwan office at {SITE_CONFIG.contact.address} or
+                    submit an online enquiry with your preferred destination and
+                    consultation time. Submitting an enquiry does not
+                    automatically confirm an appointment.
                   </p>
+
+                  {/* Chitwan Office Quick Info Strip */}
+                  <div className="mx-auto mt-8 grid max-w-2xl gap-3 rounded-2xl border border-sq-white/15 bg-sq-white/8 p-4 text-left backdrop-blur-xs sm:grid-cols-3">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-sq-ice/65">
+                        Office Location
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold text-sq-white sm:text-sm">
+                        {SITE_CONFIG.contact.address}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-sq-ice/65">
+                        Office Hours
+                      </p>
+                      <p className="mt-0.5 text-xs font-semibold text-sq-white sm:text-sm">
+                        {SITE_CONFIG.contact.hours}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-sq-ice/65">
+                        Direct Phones
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs font-semibold text-sq-white">
+                        <a href="tel:056590772" className="hover:underline">056-590772</a>
+                        {" · "}
+                        <a href="tel:9855013794" className="hover:underline">9855013794</a>
+                        {" · "}
+                        <a href="tel:9855014531" className="hover:underline">9855014531</a>
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
                     <Link
                       href="/book-appointment"
@@ -470,32 +546,9 @@ export default function HomePage() {
                       Contact Study Quest
                     </Link>
                   </div>
-                  <p className="mt-7 text-xs text-sq-ice/75 sm:text-sm">
-                    {SITE_CONFIG.contact.address} · Call{" "}
-                    <a
-                      href="tel:056590772"
-                      className="font-mono font-semibold text-sq-white hover:underline"
-                    >
-                      056-590772
-                    </a>{" "}
-                    ·{" "}
-                    <a
-                      href="tel:9855013794"
-                      className="font-mono font-semibold text-sq-white hover:underline"
-                    >
-                      9855013794
-                    </a>{" "}
-                    ·{" "}
-                    <a
-                      href="tel:9855014531"
-                      className="font-mono font-semibold text-sq-white hover:underline"
-                    >
-                      9855014531
-                    </a>
-                  </p>
                 </div>
               </AnimatedBackground>
-            </RevealOnScroll>
+            </GsapScrollReveal>
           </div>
         </section>
       </main>
